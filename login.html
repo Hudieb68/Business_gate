@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دخول العملاء | بيزنس جيت</title>
+<meta name="claude:search" content="Business Gate client sign-in page with login, registration and password reset forms beside a dark green brand panel.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d462b">
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.auth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100vh}
+.a-side{background:var(--hero);color:#fff;padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.a-side::before{content:"";position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='140' viewBox='0 0 120 140'%3E%3Cpath d='M20 140V60a40 40 0 0 1 80 0v80' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E");background-size:120px 140px}
+.a-side>*{position:relative}
+.a-side .brand{color:#fff}.a-side .brand small{color:rgba(255,255,255,.6)}
+.a-side h1{font-size:clamp(28px,3.6vw,42px);margin-top:auto}
+.a-side p{color:rgba(255,255,255,.78);max-width:440px}
+.a-side ul{list-style:none;padding:0;margin:20px 0 auto;display:grid;gap:12px}
+.a-side li{display:flex;gap:10px;align-items:center;font-weight:600}.a-side li .ic{color:var(--gold2)}
+.a-main{display:grid;place-items:center;padding:32px 20px;position:relative}
+.a-box{width:min(420px,100%)}
+.a-box h2{font-size:28px;margin-bottom:6px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--bg2);border-radius:12px;padding:4px;margin:22px 0}
+.tabs button{border:0;background:none;font:inherit;font-weight:700;padding:10px;border-radius:9px;cursor:pointer;color:var(--muted);min-height:42px}
+.tabs button.on{background:var(--card);color:var(--g);box-shadow:var(--sh)}
+.link{background:none;border:0;font:inherit;color:var(--g);font-weight:700;cursor:pointer;padding:0;text-decoration:underline}
+:root[data-theme=dark] .link{color:var(--gold2)}
+.a-tools{position:absolute;top:18px;inset-inline-end:18px;display:flex;gap:8px}
+.demo{margin-top:22px;padding:14px;border:1px dashed var(--line);border-radius:12px;font-size:14px}
+.demo b{display:block;margin-bottom:8px}
+.demo .row{display:flex;gap:8px;flex-wrap:wrap}
+.pw{position:relative}.pw input{padding-inline-end:48px}
+.pw button{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--muted);cursor:pointer;font:inherit;font-size:13px;font-weight:700;padding:6px}
+@media(max-width:860px){.auth{grid-template-columns:minmax(0,1fr)}.a-side{display:none}.a-main{padding-top:80px}}
+</style>
+</head>
+<body>
+<div class="auth">
+  <aside class="a-side">
+    <a class="brand" href="index.html"><img class="logo-img" src="logo.png" alt="بيزنس جيت"><span>بيزنس جيت<small>Business Gate</small></span></a>
+    <h1>حسابك على بيزنس جيت</h1>
+    <p>مكان واحد لطلب الاستشارات ومتابعتها ومراسلة الفريق.</p>
+    <ul>
+      <li data-icon="plus">اطلب استشارة لأي خدمة</li>
+      <li data-icon="clock">تابع حالة كل طلب</li>
+      <li data-icon="chat">راسل الفريق على الطلب نفسه</li>
+    </ul>
+  </aside>
+  <main class="a-main">
+    <div class="a-tools">
+      <a class="btn ghost sm" href="index.html">الموقع</a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="الوضع الليلي"></button>
+    </div>
+    <div class="a-box">
+      <!-- دخول / تسجيل -->
+      <div id="vAuth">
+        <h2 id="aTitle">أهلاً بك</h2>
+        <p class="muted" id="aSub">سجّل دخولك لمتابعة طلباتك.</p>
+        <div class="tabs" role="tablist">
+          <button type="button" class="on" data-t="login" role="tab">تسجيل الدخول</button>
+          <button type="button" data-t="register" role="tab">حساب جديد</button>
+        </div>
+
+        <form id="fLogin" novalidate>
+          <div class="field"><label for="liEmail">البريد الإلكتروني</label><input id="liEmail" type="email" dir="ltr" autocomplete="email" required></div>
+          <div class="field"><label for="liPw">كلمة المرور</label><div class="pw"><input id="liPw" type="password" dir="ltr" autocomplete="current-password" required><button type="button" class="eye">إظهار</button></div></div>
+          <div style="margin:-4px 0 12px"><button type="button" class="link" id="toForgot">نسيت كلمة المرور؟</button></div>
+          <div class="form-err" id="liErr"></div>
+          <button class="btn pri block" type="submit">دخول</button>
+        </form>
+
+        <form id="fReg" class="hide" novalidate>
+          <div class="field"><label for="rName">الاسم الكامل</label><input id="rName" autocomplete="name" required></div>
+          <div class="grid2">
+            <div class="field"><label for="rPhone">رقم الهاتف</label><input id="rPhone" type="tel" dir="ltr" placeholder="+974" autocomplete="tel" required></div>
+            <div class="field"><label for="rCo">اسم الشركة <span class="muted">(اختياري)</span></label><input id="rCo" autocomplete="organization"></div>
+          </div>
+          <div class="field"><label for="rEmail">البريد الإلكتروني</label><input id="rEmail" type="email" dir="ltr" autocomplete="email" required></div>
+          <div class="field"><label for="rPw">كلمة المرور</label><div class="pw"><input id="rPw" type="password" dir="ltr" autocomplete="new-password" required minlength="8"><button type="button" class="eye">إظهار</button></div><span class="hint">8 أحرف على الأقل</span></div>
+          <div class="form-err" id="rErr"></div>
+          <button class="btn pri block" type="submit">إنشاء الحساب</button>
+        </form>
+
+        <div class="demo hide" id="demoBox">
+          <b>جرّب بسرعة (وضع تجريبي)</b>
+          <div class="row">
+            <button class="btn ghost sm" type="button" id="dClient">دخول كعميل</button>
+            <button class="btn ghost sm" type="button" id="dAdmin">دخول كأدمن</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- نسيت كلمة المرور -->
+      <form id="fForgot" class="hide" novalidate>
+        <h2>استعادة كلمة المرور</h2>
+        <p class="muted">اكتب إيميلك وسنرسل لك رابطاً لتعيين كلمة مرور جديدة.</p>
+        <div class="field" style="margin-top:18px"><label for="fgEmail">البريد الإلكتروني</label><input id="fgEmail" type="email" dir="ltr" required></div>
+        <div class="form-err" id="fgErr"></div>
+        <button class="btn pri block" type="submit">إرسال الرابط</button>
+        <p style="margin-top:16px"><button type="button" class="link back">رجوع لتسجيل الدخول</button></p>
+      </form>
+
+      <!-- كلمة مرور جديدة (بعد الضغط على الرابط) -->
+      <form id="fReset" class="hide" novalidate>
+        <h2>كلمة مرور جديدة</h2>
+        <div class="field" style="margin-top:18px"><label for="npw">كلمة المرور الجديدة</label><input id="npw" type="password" dir="ltr" minlength="8" required autocomplete="new-password"></div>
+        <div class="form-err" id="npErr"></div>
+        <button class="btn pri block" type="submit">حفظ والدخول</button>
+      </form>
+
+      <!-- رسالة تأكيد الإيميل -->
+      <div id="vSent" class="hide" style="text-align:center">
+        <div style="color:var(--g)" data-icon="mail"></div>
+        <h2 id="sentT">افتح بريدك</h2>
+        <p class="muted" id="sentP"></p>
+        <button type="button" class="btn ghost back">رجوع لتسجيل الدخول</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/ui.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const qs = new URLSearchParams(location.search);
+if (qs.get("service")) try { sessionStorage.setItem("bg_next_service", qs.get("service")); } catch (e) {}
+const wantsNew = qs.get("next") === "new";
+const views = ["#vAuth", "#fForgot", "#fReset", "#vSent"];
+const show = v => views.forEach(x => $(x).classList.toggle("hide", x !== v));
+
+function go(me) {
+  if (me.admin) return location.replace("admin.html");
+  location.replace("account.html" + (wantsNew ? "#new" : ""));
+}
+
+function tab(t) {
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  $("#fLogin").classList.toggle("hide", t !== "login");
+  $("#fReg").classList.toggle("hide", t !== "register");
+  $("#aTitle").textContent = t === "login" ? "أهلاً بك" : "إنشاء حساب جديد";
+  $("#aSub").textContent = t === "login" ? "سجّل دخولك لمتابعة طلباتك." : "دقيقة واحدة وتقدر تطلب استشارتك وتتابعها.";
+}
+document.querySelector(".tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) tab(b.dataset.t); });
+if (location.hash === "#register" || wantsNew) tab(wantsNew ? "register" : "register");
+if (wantsNew) $("#aSub").textContent = "أنشئ حسابك لطلب الاستشارة ومتابعتها، أو سجّل دخولك إذا عندك حساب.";
+
+document.querySelectorAll(".eye").forEach(b => b.onclick = () => { const i = b.previousElementSibling; const h = i.type === "password"; i.type = h ? "text" : "password"; b.textContent = h ? "إخفاء" : "إظهار"; });
+$("#toForgot").onclick = () => { $("#fgEmail").value = $("#liEmail").value; show("#fForgot"); };
+document.querySelectorAll(".back").forEach(b => b.onclick = () => { show("#vAuth"); tab("login"); });
+
+const validEmail = v => /^\S+@\S+\.\S+$/.test(v);
+
+$("#fLogin").addEventListener("submit", async e => {
+  e.preventDefault();
+  const email = $("#liEmail").value.trim(), pw = $("#liPw").value, err = $("#liErr");
+  if (!validEmail(email) || !pw) { err.textContent = "اكتب الإيميل وكلمة المرور."; return; }
+  err.textContent = ""; const btn = e.submitter; UI.busy(btn, true);
+  try { go(await BG.signIn(email, pw)); } catch (x) { err.textContent = UI.errMsg(x); UI.busy(btn, false); }
+});
+
+$("#fReg").addEventListener("submit", async e => {
+  e.preventDefault();
+  const d = { full_name: $("#rName").value.trim(), phone: $("#rPhone").value.trim(), company: $("#rCo").value.trim(), email: $("#rEmail").value.trim(), password: $("#rPw").value };
+  const err = $("#rErr");
+  if (!d.full_name) return err.textContent = "اكتب اسمك الكامل.";
+  if (!/^[0-9+\s]{7,16}$/.test(d.phone)) return err.textContent = "اكتب رقم هاتف صحيح.";
+  if (!validEmail(d.email)) return err.textContent = "اكتب بريداً إلكترونياً صحيحاً.";
+  if (BG.isAdminEmail(d.email)) return err.textContent = "هذا الإيميل خاص بالإدارة. استخدم تسجيل الدخول.";
+  if (d.password.length < 8) return err.textContent = "كلمة المرور لازم تكون 8 أحرف على الأقل.";
+  err.textContent = ""; const btn = e.submitter; UI.busy(btn, true);
+  try {
+    const r = await BG.signUp(d);
+    if (r.needsConfirm) {
+      $("#sentP").textContent = "أرسلنا رابط تأكيد إلى " + d.email + ". اضغط عليه لتفعيل حسابك، ثم سجّل دخولك.";
+      show("#vSent");
+    } else go(await BG.session());
+  } catch (x) { err.textContent = UI.errMsg(x); UI.busy(btn, false); }
+});
+
+$("#fForgot").addEventListener("submit", async e => {
+  e.preventDefault();
+  const email = $("#fgEmail").value.trim(), err = $("#fgErr");
+  if (!validEmail(email)) return err.textContent = "اكتب بريداً إلكترونياً صحيحاً.";
+  const btn = e.submitter; UI.busy(btn, true);
+  try {
+    await BG.resetPassword(email);
+    $("#sentT").textContent = "تحقق من بريدك"; $("#sentP").textContent = "إذا كان الإيميل مسجلاً لدينا، ستصلك رسالة فيها رابط لتعيين كلمة مرور جديدة.";
+    show("#vSent");
+  } catch (x) { err.textContent = UI.errMsg(x); } finally { UI.busy(btn, false); }
+});
+
+$("#fReset").addEventListener("submit", async e => {
+  e.preventDefault();
+  const pw = $("#npw").value, err = $("#npErr");
+  if (pw.length < 8) return err.textContent = "8 أحرف على الأقل.";
+  const btn = e.submitter; UI.busy(btn, true);
+  try { await BG.setNewPassword(pw); UI.toast("تم تغيير كلمة المرور"); go(await BG.session()); }
+  catch (x) { err.textContent = UI.errMsg(x); UI.busy(btn, false); }
+});
+BG.onRecovery(() => show("#fReset"));
+
+if (BG.mode === "demo") {
+  $("#demoBox").classList.remove("hide");
+  $("#dClient").onclick = async () => go(await BG.signIn("khalid@example.com", "demo1234"));
+  $("#dAdmin").onclick = async () => go(await BG.signIn(BG_CONFIG.ADMIN_EMAIL, "admin"));
+}
+
+// إذا مسجل دخول مسبقاً (وليس قادماً من رابط استعادة كلمة المرور)
+if (!/type=recovery/.test(location.hash)) BG.session().then(me => { if (me) go(me); }).catch(() => {});
+}
+</script>
+</body>
+</html>

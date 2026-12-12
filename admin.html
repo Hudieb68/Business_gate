@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة الإدارة | بيزنس جيت</title>
+<meta name="claude:search" content="Business Gate admin console: dashboard of consultation requests by status and service, a filterable requests table with status changes and replies to clients, website contact leads, and a client list.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d462b">
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.dash{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:1100px){.dash{grid-template-columns:minmax(0,1fr)}}
+.bars{display:grid;gap:12px}
+.bar-row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.5em;gap:10px;align-items:center;font-size:14px;font-weight:600}
+.bar{height:10px;background:var(--bg2);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g);border-radius:99px}
+.bar-row b{text-align:end}
+.client-box{display:flex;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:12px;margin:14px 0}
+.client-box .av{width:46px;height:46px;font-size:18px}
+.client-box .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.st-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:14px;background:var(--gold3);border-radius:12px;margin-bottom:16px}
+.st-row select{width:auto;flex:1 1 160px;min-height:40px}
+.lead-st{width:auto;min-height:36px;padding:4px 10px;font-size:14px}
+.det-cell{max-width:320px;color:var(--ink2);font-size:14px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.denied{display:grid;place-items:center;min-height:100vh;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<div class="mob-top"><a class="brand" href="index.html"><img class="logo-img" src="logo.png" alt=""><span>لوحة الإدارة</span></a><button class="icon-btn" id="sideBtn" type="button" aria-label="القائمة"></button></div>
+<div class="app hide" id="app">
+  <aside class="side" id="side">
+    <a class="brand" href="index.html"><img class="logo-img" src="logo.png" alt="بيزنس جيت"><span>بيزنس جيت<small>لوحة الإدارة</small></span></a>
+    <a class="nav-i" href="#dashboard" data-v="dashboard" data-icon="home">نظرة عامة</a>
+    <a class="nav-i" href="#requests" data-v="requests" data-icon="list">طلبات الاستشارة <span class="cnt hide" id="cNew"></span></a>
+    <a class="nav-i" href="#leads" data-v="leads" data-icon="inbox">رسائل الموقع <span class="cnt hide" id="cLeads"></span></a>
+    <a class="nav-i" href="#clients" data-v="clients" data-icon="people">العملاء</a>
+    <div class="foot">
+      <div class="who"><div class="av">A</div><div><b>الإدارة</b><span id="whoEmail"></span></div></div>
+      <button class="nav-i" id="outBtn" type="button" data-icon="out">تسجيل الخروج</button>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="mtop"><h1 id="vTitle"></h1><div class="tools"><button class="btn ghost sm" id="refBtn" type="button">تحديث</button><button class="icon-btn" id="themeBtn" type="button" aria-label="الوضع الليلي"></button></div></div>
+    <div id="view"></div>
+  </main>
+</div>
+<div class="denied hide" id="denied"><div><h1>هذه الصفحة للإدارة فقط</h1><p class="muted">الحساب الحالي ليس حساب الأدمن.</p><a class="btn pri" href="account.html">الذهاب لحسابي</a></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/ui.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s), esc = UI.esc, icon = UI.icon, D = BG_DATA;
+const LEAD_ST = { new: "جديد", contacted: "تم التواصل", closed: "مغلق" };
+let me, reqs = [], leads = [], clients = [];
+const F = { q: "", st: "", svc: "" };
+const svcName = id => D.service(id) ? D.service(id).ar.t : (id === "other" ? "خدمة أخرى" : id || "-");
+const cname = r => (r.profiles && (r.profiles.full_name || r.profiles.email)) || "-";
+const waLink = p => "https://wa.me/" + String(p || "").replace(/\D/g, "");
+
+function reqTable(list, compact) {
+  if (!list.length) return `<div class="empty">${icon("inbox")}<p>لا توجد طلبات مطابقة.</p></div>`;
+  return `<table class="tbl"><thead><tr><th>رقم الطلب</th><th>العميل</th><th>الخدمة</th>${compact ? "" : "<th>التاريخ</th>"}<th>الحالة</th></tr></thead><tbody>${list.map(r =>
+    `<tr class="clk" data-id="${r.id}" tabindex="0"><td data-l="رقم الطلب" class="refc">${UI.ref(r.id)}</td><td data-l="العميل"><b>${esc(cname(r))}</b>${r.profiles && r.profiles.company ? `<div class="muted small">${esc(r.profiles.company)}</div>` : ""}</td><td data-l="الخدمة">${esc(svcName(r.service))}<div class="muted small">${esc(D.subName(r.service, r.sub_service))}</div></td>${compact ? "" : `<td data-l="التاريخ">${UI.ago(r.created_at)}</td>`}<td data-l="الحالة">${UI.badge(r.status)}</td></tr>`).join("")}</tbody></table>`;
+}
+
+const V = {
+  dashboard: { t: "نظرة عامة", r() {
+    const c = s => reqs.filter(r => r.status === s).length;
+    const active = reqs.filter(r => r.status !== "cancelled");
+    const max = Math.max(1, ...D.services.map(s => active.filter(r => r.service === s.id).length));
+    const newOnes = reqs.filter(r => r.status === "new");
+    return `<div class="stats">
+      <div class="card stat hi"><div class="n">${c("new")}</div><div class="l">طلبات جديدة</div></div>
+      <div class="card stat"><div class="n">${c("reviewing") + c("in_progress")}</div><div class="l">قيد العمل</div></div>
+      <div class="card stat"><div class="n">${c("completed")}</div><div class="l">مكتملة</div></div>
+      <div class="card stat"><div class="n">${clients.length}</div><div class="l">العملاء المسجلون</div></div>
+    </div>
+    <div class="dash">
+      <div class="card panel"><div class="panel-h"><h2>بانتظار الرد</h2><a class="btn ghost sm" href="#requests">كل الطلبات</a></div>${reqTable(newOnes.slice(0, 6), true)}</div>
+      <div style="display:grid;gap:20px">
+        <div class="card panel"><div class="panel-h"><h2>الطلبات حسب الخدمة</h2></div><div class="bars">${D.services.map(s => { const n = active.filter(r => r.service === s.id).length;
+          return `<div class="bar-row"><span>${esc(s.ar.t)}</span><div class="bar"><i style="width:${n / max * 100}%"></i></div><b>${n}</b></div>`; }).join("")}</div></div>
+        <div class="card panel"><div class="panel-h"><h2>رسائل الموقع الجديدة</h2><a class="btn ghost sm" href="#leads">عرض</a></div>
+          ${leads.filter(l => l.status === "new").slice(0, 3).map(l => `<div style="padding:10px 0;border-bottom:1px solid var(--line)"><b>${esc(l.full_name)}</b> <span class="muted small">· ${UI.ago(l.created_at)}</span><div class="muted small">${esc(svcName(l.service))}</div></div>`).join("") || '<p class="muted small">لا توجد رسائل جديدة.</p>'}
+        </div>
+      </div>
+    </div>`;
+  }},
+  requests: { t: "طلبات الاستشارة", r() {
+    return `<div class="filters"><input id="fq" type="search" placeholder="بحث برقم الطلب أو اسم العميل أو الإيميل" value="${esc(F.q)}">
+      <select id="fst"><option value="">كل الحالات</option>${Object.entries(D.statuses).map(([k, v]) => `<option value="${k}" ${F.st === k ? "selected" : ""}>${v.ar}</option>`).join("")}</select>
+      <select id="fsvc"><option value="">كل الخدمات</option>${D.services.map(s => `<option value="${s.id}" ${F.svc === s.id ? "selected" : ""}>${esc(s.ar.t)}</option>`).join("")}<option value="other" ${F.svc === "other" ? "selected" : ""}>خدمة أخرى</option></select></div>
+      <div class="card panel" id="rlist"></div>`;
+  }, mount() {
+    const draw = () => {
+      const q = F.q.trim().toLowerCase().replace(/^bg-?/, "");
+      const list = reqs.filter(r => (!F.st || r.status === F.st) && (!F.svc || r.service === F.svc) &&
+        (!q || String(r.id).includes(q) || (cname(r) + " " + ((r.profiles || {}).email || "")).toLowerCase().includes(q)));
+      $("#rlist").innerHTML = `<p class="muted small" style="margin:0 0 8px">${list.length} طلب</p>` + reqTable(list);
+    };
+    $("#fq").oninput = e => { F.q = e.target.value; draw(); };
+    $("#fst").onchange = e => { F.st = e.target.value; draw(); };
+    $("#fsvc").onchange = e => { F.svc = e.target.value; draw(); };
+    draw();
+  }},
+  leads: { t: "رسائل الموقع", r() {
+    if (!leads.length) return `<div class="card panel"><div class="empty">${icon("inbox")}<p>لا توجد رسائل من فورم الموقع بعد.</p></div></div>`;
+    return `<p class="muted small">طلبات تواصل من زوار الموقع بدون حساب (فورم "تواصل معنا").</p><div class="card panel"><table class="tbl"><thead><tr><th>الاسم</th><th>التواصل</th><th>الخدمة</th><th>التفاصيل</th><th>التاريخ</th><th>الحالة</th></tr></thead><tbody>${leads.map(l =>
+      `<tr><td data-l="الاسم"><b>${esc(l.full_name)}</b></td><td data-l="التواصل"><a href="${waLink(l.phone)}" target="_blank" rel="noopener" dir="ltr">${esc(l.phone)}</a><div class="small"><a href="mailto:${esc(l.email)}" dir="ltr">${esc(l.email)}</a></div></td><td data-l="الخدمة">${esc(svcName(l.service))}</td><td data-l="التفاصيل"><div class="det-cell" title="${esc(l.details)}">${esc(l.details || "-")}</div></td><td data-l="التاريخ">${UI.ago(l.created_at)}</td>
+      <td data-l="الحالة"><select class="lead-st" data-lead="${esc(l.id)}">${Object.entries(LEAD_ST).map(([k, v]) => `<option value="${k}" ${l.status === k ? "selected" : ""}>${v}</option>`).join("")}</select></td></tr>`).join("")}</tbody></table></div>`;
+  }, mount() {
+    document.querySelectorAll("[data-lead]").forEach(s => s.onchange = async () => {
+      try { await BG.setLeadStatus(s.dataset.lead, s.value); (leads.find(l => String(l.id) === s.dataset.lead) || {}).status = s.value; counts(); UI.toast("تم التحديث"); } catch (x) { UI.toast(UI.errMsg(x), "err"); }
+    });
+  }},
+  clients: { t: "العملاء", r() {
+    if (!clients.length) return `<div class="card panel"><div class="empty">${icon("people")}<p>لا يوجد عملاء مسجلون بعد.</p></div></div>`;
+    return `<div class="card panel"><table class="tbl"><thead><tr><th>العميل</th><th>الإيميل</th><th>الهاتف</th><th>تاريخ التسجيل</th><th>الطلبات</th></tr></thead><tbody>${clients.map(c =>
+      `<tr class="clk" data-client="${esc(c.email)}" tabindex="0"><td data-l="العميل"><b>${esc(c.full_name || "-")}</b>${c.company ? `<div class="muted small">${esc(c.company)}</div>` : ""}</td><td data-l="الإيميل" dir="ltr" style="text-align:start">${esc(c.email)}</td><td data-l="الهاتف" dir="ltr" style="text-align:start">${esc(c.phone || "-")}</td><td data-l="تاريخ التسجيل">${UI.fmtDate(c.created_at)}</td><td data-l="الطلبات"><b>${(c.requests && c.requests[0] && c.requests[0].count) || 0}</b></td></tr>`).join("")}</tbody></table></div>`;
+  }}
+};
+
+function render() {
+  let v = location.hash.slice(1); if (!V[v]) v = "dashboard";
+  document.querySelectorAll(".nav-i[data-v]").forEach(a => a.classList.toggle("on", a.dataset.v === v));
+  $("#vTitle").textContent = V[v].t; $("#view").innerHTML = V[v].r(); V[v].mount && V[v].mount(); closeSide();
+}
+
+function openReq(id) {
+  const r = reqs.find(x => x.id === id); if (!r) return;
+  const p = r.profiles || {};
+  UI.modal(`<div class="req-head"><div><span style="font-weight:800;color:var(--g)" dir="ltr">${UI.ref(r.id)}</span><h3 style="margin:4px 0 0">${esc(svcName(r.service))}</h3><div class="muted small">${esc(D.subName(r.service, r.sub_service))}</div></div>${UI.badge(r.status)}</div>
+    <div class="client-box"><div class="av">${esc((p.full_name || "?").charAt(0))}</div><div><b>${esc(p.full_name || "-")}</b>${p.company ? ` <span class="muted small">· ${esc(p.company)}</span>` : ""}
+      <div class="links">${p.phone ? `<a class="btn ghost sm" href="${waLink(p.phone)}" target="_blank" rel="noopener">${icon("chat")} <span dir="ltr">${esc(p.phone)}</span></a>` : ""}${p.email ? `<a class="btn ghost sm" href="mailto:${esc(p.email)}">${icon("mail")} <span dir="ltr">${esc(p.email)}</span></a>` : ""}</div></div></div>
+    <div class="kv"><div><span>تاريخ الطلب</span><b>${UI.fmtDate(r.created_at, true)}</b></div><div><span>التواصل المفضل</span><b>${esc(D.contactPrefs[r.contact_pref] || "-")}${r.preferred_time ? " · " + esc(r.preferred_time) : ""}</b></div>
+      <div style="grid-column:1/-1"><span>التفاصيل</span><b style="font-weight:500;white-space:pre-wrap">${esc(r.details)}</b></div></div>
+    <div class="st-row"><b>تغيير الحالة:</b><select id="stSel">${Object.entries(D.statuses).map(([k, v]) => `<option value="${k}" ${r.status === k ? "selected" : ""}>${v.ar}</option>`).join("")}</select><button class="btn pri sm" id="stSave" type="button">حفظ</button></div>
+    <h4 style="margin:0 0 10px">المحادثة مع العميل</h4><div class="thread" id="thread"><div class="empty"><span class="spin"></span></div></div>
+    <form class="compose" id="cmp"><textarea id="cmpT" placeholder="اكتب ردك للعميل… سيظهر في حسابه" required></textarea><button class="btn pri" type="submit" aria-label="إرسال">${icon("send")}</button></form>`, (m) => {
+    const paint = list => {
+      const th = m.querySelector("#thread");
+      th.innerHTML = list.length ? list.map(x => x.kind === "status"
+        ? `<div class="msg sys">${x.is_admin ? "غيّرت الإدارة" : "غيّر العميل"} الحالة إلى «${esc((D.statuses[x.body] || {}).ar || x.body)}» · ${UI.ago(x.created_at)}</div>`
+        : `<div class="msg ${x.is_admin ? "me" : "them"}">${esc(x.body)}<time>${UI.ago(x.created_at)}</time></div>`).join("")
+        : `<p class="muted small" style="text-align:center">لا توجد رسائل بعد.</p>`;
+      th.scrollTop = th.scrollHeight;
+    };
+    const refresh = () => BG.messages(r.id).then(paint).catch(x => UI.toast(UI.errMsg(x), "err"));
+    refresh();
+    m.querySelector("#stSave").onclick = async e => {
+      const s = m.querySelector("#stSel").value; if (s === r.status) return;
+      UI.busy(e.currentTarget, true);
+      try { await BG.setStatus(r.id, s); r.status = s; m.querySelector(".req-head .badge").outerHTML = UI.badge(s); refresh(); counts(); render(); UI.toast("تم تحديث الحالة"); }
+      catch (x) { UI.toast(UI.errMsg(x), "err"); } finally { UI.busy(m.querySelector("#stSave"), false); }
+    };
+    m.querySelector("#cmp").addEventListener("submit", async e => {
+      e.preventDefault(); const t = m.querySelector("#cmpT"), body = t.value.trim(); if (!body) return;
+      const btn = e.submitter; UI.busy(btn, true);
+      try { await BG.sendMessage(r.id, body); t.value = ""; refresh(); } catch (x) { UI.toast(UI.errMsg(x), "err"); } finally { UI.busy(btn, false); }
+    });
+  });
+}
+
+$("#view").addEventListener("click", e => {
+  const tr = e.target.closest("tr[data-id]"); if (tr) return openReq(+tr.dataset.id);
+  const c = e.target.closest("tr[data-client]"); if (c) { F.q = c.dataset.client; F.st = ""; F.svc = ""; location.hash = "#requests"; }
+});
+$("#view").addEventListener("keydown", e => { if (e.key !== "Enter") return; const tr = e.target.closest("tr[data-id]"); if (tr) openReq(+tr.dataset.id); });
+
+let scrim;
+const closeSide = () => { $("#side").classList.remove("open"); scrim && scrim.remove(); scrim = null; };
+$("#sideBtn").innerHTML = icon("menu");
+$("#sideBtn").onclick = () => { $("#side").classList.add("open"); scrim = document.createElement("div"); scrim.className = "scrim"; scrim.onclick = closeSide; document.body.appendChild(scrim); };
+
+function counts() {
+  const n = reqs.filter(r => r.status === "new").length, l = leads.filter(x => x.status === "new").length;
+  $("#cNew").textContent = n; $("#cNew").classList.toggle("hide", !n);
+  $("#cLeads").textContent = l; $("#cLeads").classList.toggle("hide", !l);
+}
+async function load() {
+  [reqs, leads, clients] = await Promise.all([BG.allRequests(), BG.allLeads(), BG.allClients()]);
+  clients = clients.filter(c => !BG.isAdminEmail(c.email));
+  counts();
+}
+$("#refBtn").onclick = async e => { UI.busy(e.currentTarget, true); try { await load(); render(); } finally { UI.busy($("#refBtn"), false); } };
+$("#outBtn").onclick = async () => { await BG.signOut(); location.replace("login.html"); };
+
+(async () => {
+  try {
+    me = await BG.session();
+    if (!me) return location.replace("login.html");
+    if (!me.admin) { $("#denied").classList.remove("hide"); document.querySelector(".mob-top").classList.add("hide"); return; }
+    $("#app").classList.remove("hide"); $("#whoEmail").textContent = me.email;
+    await load(); render();
+    addEventListener("hashchange", render);
+    setInterval(async () => { if (document.querySelector(".modal-wrap")) return; try { await load(); if (location.hash !== "#requests") render(); } catch (e) {} }, 60000);
+  } catch (x) { $("#app").classList.remove("hide"); $("#view").innerHTML = `<div class="empty"><p>${esc(UI.errMsg(x))}</p></div>`; }
+})();
+}
+</script>
+</body>
+</html>

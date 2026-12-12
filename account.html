@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حسابي | بيزنس جيت</title>
+<meta name="claude:search" content="Business Gate client portal: overview of consultation requests, a form to request a new consultation with service sub-types, request status tracking with a message thread, services list and profile settings.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d462b">
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.welcome{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:24px;margin-bottom:22px;background:var(--g);color:#fff;border:0}
+.welcome h2{font-size:22px;margin:0 0 4px}.welcome p{margin:0;color:rgba(255,255,255,.78)}
+@media(max-width:600px){.welcome{grid-template-columns:minmax(0,1fr)}}
+.svc-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.svc-card{padding:20px;display:flex;flex-direction:column;gap:8px}
+.svc-card .ic{width:30px;height:30px;color:var(--gold)}
+.svc-card h3{font-size:17px;margin:6px 0 0}
+.svc-card p{color:var(--ink2);font-size:14px;margin:0 0 8px;flex:1}
+.svc-card .btn{align-self:flex-start}
+.choice{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.choice label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600;font-size:15px;background:var(--card)}
+.choice input{width:18px;height:18px;min-height:0;accent-color:var(--g);margin:0}
+.choice label:has(input:checked){border-color:var(--g);background:var(--g3)}
+.ftabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.ftabs button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink2);min-height:36px}
+.ftabs button.on{background:var(--g);border-color:var(--g);color:#fff}
+.new-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.tip{padding:20px;font-size:15px}.tip h3{font-size:16px}.tip ul{padding-inline-start:18px;margin:0;color:var(--ink2);display:grid;gap:6px}
+@media(max-width:1000px){.new-wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="mob-top"><a class="brand" href="index.html"><img class="logo-img" src="logo.png" alt=""><span>بيزنس جيت</span></a><button class="icon-btn" id="sideBtn" type="button" aria-label="القائمة"></button></div>
+<div class="app">
+  <aside class="side" id="side">
+    <a class="brand" href="index.html"><img class="logo-img" src="logo.png" alt="بيزنس جيت"><span>بيزنس جيت<small>حساب العميل</small></span></a>
+    <a class="nav-i" href="#overview" data-v="overview" data-icon="home">الرئيسية</a>
+    <a class="nav-i" href="#requests" data-v="requests" data-icon="list">طلباتي <span class="cnt hide" id="cntOpen"></span></a>
+    <a class="nav-i" href="#new" data-v="new" data-icon="plus">طلب استشارة جديدة</a>
+    <a class="nav-i" href="#services" data-v="services" data-icon="grid">الخدمات</a>
+    <a class="nav-i" href="#profile" data-v="profile" data-icon="user">ملفي الشخصي</a>
+    <div class="foot">
+      <div class="who"><div class="av" id="av"></div><div><b id="whoName"></b><span id="whoEmail"></span></div></div>
+      <button class="nav-i" id="outBtn" type="button" data-icon="out">تسجيل الخروج</button>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="mtop"><h1 id="vTitle"></h1><div class="tools"><a class="btn pri sm" href="#new" id="topNew" data-icon="plus">طلب جديد</a><button class="icon-btn" id="themeBtn" type="button" aria-label="الوضع الليلي"></button></div></div>
+    <div id="view"><div class="empty"><span class="spin"></span></div></div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/ui.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s), esc = UI.esc, icon = UI.icon, D = BG_DATA;
+const ORDER = ["new", "reviewing", "in_progress", "completed"];
+const STEP = ["استلام الطلب", "المراجعة", "التنفيذ", "مكتمل"];
+const OPEN = ["new", "reviewing", "in_progress"];
+let me = null, reqs = [], filter = "all";
+
+const svcName = id => (D.service(id) || {}).ar ? D.service(id).ar.t : (id === "other" ? "خدمة أخرى" : id);
+
+function stepsHtml(st) {
+  if (st === "cancelled") return `<p class="muted small">تم إلغاء هذا الطلب.</p>`;
+  const i = ORDER.indexOf(st);
+  return `<div class="steps">${STEP.map((l, k) => `<div class="${k < i || st === "completed" ? "done" : k === i ? "now" : ""}">${l}</div>`).join("")}</div>`;
+}
+
+function table(list) {
+  if (!list.length) return `<div class="empty">${icon("inbox")}<p>لا توجد طلبات هنا بعد.</p><a class="btn pri sm" href="#new">اطلب استشارتك الأولى</a></div>`;
+  return `<table class="tbl"><thead><tr><th>رقم الطلب</th><th>الخدمة</th><th>التاريخ</th><th>الحالة</th></tr></thead><tbody>${
+    list.map(r => `<tr class="clk" data-id="${r.id}" tabindex="0"><td data-l="رقم الطلب" class="refc">${UI.ref(r.id)}</td><td data-l="الخدمة"><b>${esc(svcName(r.service))}</b><div class="muted small">${esc(D.subName(r.service, r.sub_service))}</div></td><td data-l="التاريخ">${UI.fmtDate(r.created_at)}</td><td data-l="الحالة">${UI.badge(r.status)}</td></tr>`).join("")}</tbody></table>`;
+}
+
+const V = {
+  overview: { t: () => "أهلاً " + esc((me.profile.full_name || "").split(" ")[0]), r() {
+    const open = reqs.filter(r => OPEN.includes(r.status)).length;
+    return `<div class="welcome card"><div><h2>عندك فكرة مشروع أو معاملة جديدة؟</h2><p>اطلب استشارة لأي خدمة وسيتواصل معك فريقنا. الاستشارة الأولى مجانية.</p></div><a class="btn gold" href="#new">طلب استشارة</a></div>
+    <div class="stats">
+      <div class="card stat hi"><div class="n">${open}</div><div class="l">طلبات جارية</div></div>
+      <div class="card stat"><div class="n">${reqs.filter(r => r.status === "new").length}</div><div class="l">بانتظار المراجعة</div></div>
+      <div class="card stat"><div class="n">${reqs.filter(r => r.status === "completed").length}</div><div class="l">مكتملة</div></div>
+      <div class="card stat"><div class="n">${reqs.length}</div><div class="l">إجمالي الطلبات</div></div>
+    </div>
+    <div class="card panel"><div class="panel-h"><h2>آخر الطلبات</h2>${reqs.length > 4 ? '<a class="btn ghost sm" href="#requests">عرض الكل</a>' : ""}</div>${table(reqs.slice(0, 4))}</div>`;
+  }},
+  requests: { t: () => "طلباتي", r() {
+    const tabs = [["all", "الكل"], ...Object.entries(D.statuses).map(([k, v]) => [k, v.ar])];
+    const list = filter === "all" ? reqs : reqs.filter(r => r.status === filter);
+    return `<div class="ftabs" id="ftabs">${tabs.map(([k, l]) => `<button type="button" data-f="${k}" class="${filter === k ? "on" : ""}">${l} <span class="muted">${k === "all" ? reqs.length : reqs.filter(r => r.status === k).length}</span></button>`).join("")}</div>
+    <div class="card panel">${table(list)}</div>`;
+  }},
+  new: { t: () => "طلب استشارة جديدة", r() {
+    let pre = ""; try { pre = sessionStorage.getItem("bg_next_service") || ""; sessionStorage.removeItem("bg_next_service"); } catch (e) {}
+    return `<div class="new-wrap"><form class="card panel" id="newForm" novalidate>
+      <div class="field"><label for="nSvc">الخدمة المطلوبة</label><select id="nSvc" required><option value="" disabled ${pre ? "" : "selected"}>اختر الخدمة</option>${D.services.map(s => `<option value="${s.id}" ${s.id === pre ? "selected" : ""}>${esc(s.ar.t)}</option>`).join("")}<option value="other">خدمة أخرى</option></select></div>
+      <div class="field hide" id="subWrap"><label for="nSub" id="subLbl"></label><select id="nSub"></select></div>
+      <div class="field"><label for="nDet">اشرح طلبك</label><textarea id="nDet" required placeholder="مثال: نشاط الشركة، عدد الشركاء وجنسياتهم، هل عندك مقر، وأي سؤال محدد عندك."></textarea><span class="hint">كل ما كانت التفاصيل أوضح، كان ردنا أدق وأسرع.</span></div>
+      <div class="field"><label>طريقة التواصل المفضلة</label><div class="choice">${Object.entries(D.contactPrefs).map(([k, v], i) => `<label><input type="radio" name="cp" value="${k}" ${i === 0 ? "checked" : ""}>${v}</label>`).join("")}</div></div>
+      <div class="field"><label for="nTime">الوقت المناسب للتواصل <span class="muted">(اختياري)</span></label><input id="nTime" placeholder="مثال: بعد الساعة 4 عصراً"></div>
+      <div class="form-err" id="nErr"></div>
+      <button class="btn pri" type="submit" data-icon="send">إرسال الطلب</button>
+    </form>
+    <aside class="card tip"><h3>ماذا يحدث بعد الإرسال؟</h3><ul><li>يصل طلبك لفريق بيزنس جيت فوراً.</li><li>نراجعه ونتواصل معك بالطريقة التي اخترتها.</li><li>تتابع الحالة وتراسلنا من صفحة "طلباتي".</li></ul>
+    <p class="muted small" style="margin:14px 0 0">تفضّل الحديث مباشرة؟ <a href="https://wa.me/${esc(BG_CONFIG.WHATSAPP)}" target="_blank" rel="noopener">راسلنا على واتساب</a></p></aside></div>`;
+  }, mount() {
+    const sync = () => {
+      const s = D.service($("#nSvc").value);
+      $("#subWrap").classList.toggle("hide", !s);
+      if (s) { $("#subLbl").textContent = s.ar.q; $("#nSub").innerHTML = s.subs.map(x => `<option value="${x[0]}">${esc(x[1])}</option>`).join(""); }
+    };
+    $("#nSvc").onchange = sync; sync();
+    $("#newForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const svc = $("#nSvc").value, det = $("#nDet").value.trim(), err = $("#nErr");
+      if (!svc) return err.textContent = "اختر الخدمة المطلوبة.";
+      if (det.length < 10) return err.textContent = "اكتب تفاصيل طلبك (10 أحرف على الأقل).";
+      err.textContent = ""; const btn = e.submitter; UI.busy(btn, true);
+      try {
+        const row = await BG.createRequest({ service: svc, sub_service: D.service(svc) ? $("#nSub").value : null, details: det,
+          contact_pref: (document.querySelector("[name=cp]:checked") || {}).value, preferred_time: $("#nTime").value.trim() });
+        await load(); UI.toast("تم إرسال طلبك " + UI.ref(row.id));
+        location.hash = "#requests"; openReq(row.id);
+      } catch (x) { err.textContent = UI.errMsg(x); UI.busy(btn, false); }
+    });
+  }},
+  services: { t: () => "الخدمات المتوفرة", r() {
+    return `<div class="svc-cards">${D.services.map(s => `<div class="card svc-card">${icon(s.icon)}<h3>${esc(s.ar.t)}</h3><p>${esc(s.ar.d)}</p><button class="btn ghost sm" type="button" data-svc="${s.id}">اطلب هذه الخدمة</button></div>`).join("")}</div>`;
+  }, mount() {
+    document.querySelectorAll("[data-svc]").forEach(b => b.onclick = () => { try { sessionStorage.setItem("bg_next_service", b.dataset.svc); } catch (e) {} location.hash = "#new"; });
+  }},
+  profile: { t: () => "ملفي الشخصي", r() {
+    const p = me.profile;
+    return `<div class="grid2" style="gap:20px;align-items:start">
+    <form class="card panel" id="pForm" novalidate><h2 style="font-size:18px">البيانات الشخصية</h2>
+      <div class="field"><label for="pName">الاسم الكامل</label><input id="pName" value="${esc(p.full_name)}"></div>
+      <div class="field"><label for="pPhone">رقم الهاتف</label><input id="pPhone" dir="ltr" value="${esc(p.phone)}"></div>
+      <div class="field"><label for="pCo">اسم الشركة</label><input id="pCo" value="${esc(p.company)}"></div>
+      <div class="field"><label>البريد الإلكتروني</label><input value="${esc(me.email)}" dir="ltr" disabled></div>
+      <div class="form-err" id="pErr"></div><button class="btn pri" type="submit">حفظ التعديلات</button></form>
+    <form class="card panel" id="pwForm" novalidate><h2 style="font-size:18px">تغيير كلمة المرور</h2>
+      <div class="field"><label for="pw1">كلمة المرور الجديدة</label><input id="pw1" type="password" dir="ltr" autocomplete="new-password"></div>
+      <div class="field"><label for="pw2">تأكيد كلمة المرور</label><input id="pw2" type="password" dir="ltr" autocomplete="new-password"></div>
+      <div class="form-err" id="pwErr"></div><button class="btn ghost" type="submit">تغيير كلمة المرور</button></form></div>`;
+  }, mount() {
+    $("#pForm").addEventListener("submit", async e => {
+      e.preventDefault(); const f = { full_name: $("#pName").value.trim(), phone: $("#pPhone").value.trim(), company: $("#pCo").value.trim() };
+      if (!f.full_name) return $("#pErr").textContent = "الاسم مطلوب.";
+      const btn = e.submitter; UI.busy(btn, true);
+      try { await BG.updateProfile(f); paintWho(); $("#pErr").textContent = ""; UI.toast("تم حفظ بياناتك"); } catch (x) { $("#pErr").textContent = UI.errMsg(x); } finally { UI.busy(btn, false); }
+    });
+    $("#pwForm").addEventListener("submit", async e => {
+      e.preventDefault(); const a = $("#pw1").value, b = $("#pw2").value, err = $("#pwErr");
+      if (a.length < 8) return err.textContent = "8 أحرف على الأقل.";
+      if (a !== b) return err.textContent = "كلمتا المرور غير متطابقتين.";
+      const btn = e.submitter; UI.busy(btn, true);
+      try { await BG.setNewPassword(a); err.textContent = ""; e.target.reset(); UI.toast("تم تغيير كلمة المرور"); } catch (x) { err.textContent = UI.errMsg(x); } finally { UI.busy(btn, false); }
+    });
+  }}
+};
+
+function render() {
+  let v = location.hash.slice(1); if (!V[v]) v = "overview";
+  document.querySelectorAll(".nav-i[data-v]").forEach(a => a.classList.toggle("on", a.dataset.v === v));
+  $("#vTitle").innerHTML = V[v].t();
+  $("#topNew").classList.toggle("hide", v === "new");
+  $("#view").innerHTML = V[v].r();
+  V[v].mount && V[v].mount();
+  closeSide(); scrollTo(0, 0);
+}
+
+// تفاصيل الطلب
+async function openReq(id) {
+  const r = reqs.find(x => x.id === id); if (!r) return;
+  UI.modal(`<div class="req-head"><div><span class="refc" style="font-weight:800;color:var(--g)">${UI.ref(r.id)}</span><h3 style="margin:4px 0 0">${esc(svcName(r.service))}</h3><div class="muted small">${esc(D.subName(r.service, r.sub_service))}</div></div>${UI.badge(r.status)}</div>
+    ${stepsHtml(r.status)}
+    <div class="kv"><div><span>تاريخ الطلب</span><b>${UI.fmtDate(r.created_at, true)}</b></div><div><span>التواصل المفضل</span><b>${esc(D.contactPrefs[r.contact_pref] || "-")}${r.preferred_time ? " · " + esc(r.preferred_time) : ""}</b></div>
+    <div style="grid-column:1/-1"><span>التفاصيل</span><b style="font-weight:500;white-space:pre-wrap">${esc(r.details)}</b></div></div>
+    <h4 style="margin:0 0 10px">المحادثة مع الفريق</h4><div class="thread" id="thread"><div class="empty"><span class="spin"></span></div></div>
+    ${r.status === "cancelled" ? "" : `<form class="compose" id="cmp"><textarea id="cmpT" placeholder="اكتب رسالتك للفريق…" required></textarea><button class="btn pri" type="submit" aria-label="إرسال">${icon("send")}</button></form>`}
+    ${r.status === "new" ? `<div class="row-end"><button class="btn ghost sm" type="button" id="cancelBtn" style="color:var(--danger)">إلغاء الطلب</button></div>` : ""}`, (m, close) => {
+    const paint = list => {
+      const th = m.querySelector("#thread");
+      th.innerHTML = list.length ? list.map(x => x.kind === "status"
+        ? `<div class="msg sys">تغيّرت الحالة إلى «${esc((D.statuses[x.body] || {}).ar || x.body)}» · ${UI.ago(x.created_at)}</div>`
+        : `<div class="msg ${x.is_admin ? "them" : "me"}">${x.is_admin ? "<b style='font-size:13px;color:var(--g)'>فريق بيزنس جيت</b>\n" : ""}${esc(x.body)}<time>${UI.ago(x.created_at)}</time></div>`).join("")
+        : `<p class="muted small" style="text-align:center">لا توجد رسائل بعد. إذا عندك سؤال أو معلومة إضافية اكتبها هنا.</p>`;
+      th.scrollTop = th.scrollHeight;
+    };
+    BG.messages(r.id).then(paint).catch(x => UI.toast(UI.errMsg(x), "err"));
+    const f = m.querySelector("#cmp");
+    if (f) f.addEventListener("submit", async e => {
+      e.preventDefault(); const t = m.querySelector("#cmpT"); const body = t.value.trim(); if (!body) return;
+      const btn = e.submitter; UI.busy(btn, true);
+      try { await BG.sendMessage(r.id, body); t.value = ""; paint(await BG.messages(r.id)); } catch (x) { UI.toast(UI.errMsg(x), "err"); } finally { UI.busy(btn, false); }
+    });
+    const c = m.querySelector("#cancelBtn");
+    if (c) c.onclick = async () => {
+      close();
+      if (!(await UI.confirmBox("إلغاء الطلب " + UI.ref(r.id) + "؟", "نعم، إلغاء"))) return openReq(r.id);
+      try { await BG.cancelRequest(r.id); await load(); render(); UI.toast("تم إلغاء الطلب"); } catch (x) { UI.toast(UI.errMsg(x), "err"); }
+    };
+  });
+}
+document.getElementById("view").addEventListener("click", e => {
+  const tr = e.target.closest("tr[data-id]"); if (tr) return openReq(+tr.dataset.id);
+  const f = e.target.closest("[data-f]"); if (f) { filter = f.dataset.f; render(); }
+});
+document.getElementById("view").addEventListener("keydown", e => { const tr = e.target.closest("tr[data-id]"); if (tr && e.key === "Enter") openReq(+tr.dataset.id); });
+
+// القائمة الجانبية على الجوال
+let scrim;
+const closeSide = () => { $("#side").classList.remove("open"); scrim && scrim.remove(); scrim = null; };
+$("#sideBtn").innerHTML = icon("menu");
+$("#sideBtn").onclick = () => { $("#side").classList.add("open"); scrim = document.createElement("div"); scrim.className = "scrim"; scrim.onclick = closeSide; document.body.appendChild(scrim); };
+
+function paintWho() {
+  const n = me.profile.full_name || me.email;
+  $("#whoName").textContent = n; $("#whoEmail").textContent = me.email; $("#av").textContent = n.trim().charAt(0).toUpperCase();
+}
+async function load() {
+  reqs = await BG.myRequests();
+  const open = reqs.filter(r => OPEN.includes(r.status)).length;
+  $("#cntOpen").textContent = open; $("#cntOpen").classList.toggle("hide", !open);
+}
+$("#outBtn").onclick = async () => { await BG.signOut(); location.replace("login.html"); };
+
+(async () => {
+  try {
+    me = await BG.session();
+    if (!me) return location.replace("login.html");
+    if (me.admin) return location.replace("admin.html");
+    paintWho(); await load(); render();
+    addEventListener("hashchange", render);
+  } catch (x) { $("#view").innerHTML = `<div class="empty"><p>${esc(UI.errMsg(x))}</p></div>`; }
+})();
+}
+</script>
+</body>
+</html>
