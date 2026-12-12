@@ -9,7 +9,191 @@
 <meta name="theme-color" content="#0d462b">
 <link rel="icon" href="logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<style>
+/* ============ Business Gate — الأنماط المشتركة ============ */
+:root{
+  --g:#0d462b; --g2:#15623d; --g3:#e7efe9; --gold:#c69214; --gold2:#e0ab26; --gold3:#fbf3df;
+  --bg:#ffffff; --bg2:#f4f6f4; --card:#ffffff; --ink:#111827; --ink2:#4b5563; --muted:#6b7280;
+  --line:#e3e8e4; --hero:#0d462b; --onhero:#ffffff; --danger:#b42318;
+  --r:14px; --sh:0 1px 2px rgba(16,24,40,.05),0 8px 24px -12px rgba(13,70,43,.18);
+  color-scheme:light;
+}
+:root[data-theme=dark]{
+  --g:#2f8a5c; --g2:#3aa36d; --g3:#16261e; --gold:#e0ab26; --gold2:#f0c14b; --gold3:#2a2312;
+  --bg:#0b1310; --bg2:#101b16; --card:#13211b; --ink:#eef2ef; --ink2:#b8c4bd; --muted:#8a9a91;
+  --line:#22342b; --hero:#08251a; --danger:#f97066; --sh:0 1px 2px rgba(0,0,0,.3),0 10px 30px -12px rgba(0,0,0,.6);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --g:#2f8a5c; --g2:#3aa36d; --g3:#16261e; --gold:#e0ab26; --gold2:#f0c14b; --gold3:#2a2312;
+  --bg:#0b1310; --bg2:#101b16; --card:#13211b; --ink:#eef2ef; --ink2:#b8c4bd; --muted:#8a9a91;
+  --line:#22342b; --hero:#08251a; --danger:#f97066; --sh:0 1px 2px rgba(0,0,0,.3),0 10px 30px -12px rgba(0,0,0,.6);
+  color-scheme:dark;}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Tajawal",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+[dir=ltr] body{line-height:1.6}
+h1,h2,h3,h4{line-height:1.25;margin:0 0 .5em;font-weight:800}
+p{margin:0 0 1em}
+a{color:inherit}
+img{max-width:100%}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:20px}
+.ic{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[dir=ltr] .flip{transform:scaleX(-1)}
+.muted{color:var(--muted)} .small{font-size:14px}
+.hide{display:none!important}
+
+/* أزرار */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:10px;border:1px solid transparent;
+  font:700 15px/1 inherit;font-family:inherit;cursor:pointer;text-decoration:none;transition:background .15s,border-color .15s,transform .1s;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:var(--g);color:#fff}.btn.pri:hover{background:var(--g2)}
+.btn.gold{background:var(--gold);color:#1c1300}.btn.gold:hover{background:var(--gold2)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}.btn.ghost:hover{border-color:var(--g);color:var(--g)}
+.btn.danger{background:var(--danger);color:#fff}
+.btn.sm{min-height:36px;padding:7px 14px;font-size:14px}
+.btn.block{width:100%}
+.btn:disabled{opacity:.6;cursor:default}
+.icon-btn{width:40px;height:40px;display:inline-grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.icon-btn:hover{border-color:var(--g);color:var(--g)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* حقول */
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-weight:700;font-size:14px}
+.field .hint{font-size:13px;color:var(--muted)}
+input,select,textarea{width:100%;font:16px/1.5 inherit;font-family:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 14px;min-height:46px}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 3px color-mix(in srgb,var(--g) 18%,transparent)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+@media(max-width:620px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.form-err{color:var(--danger);font-size:14px;min-height:1.2em;margin:4px 0 10px}
+
+/* شارات الحالة */
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.st-new{background:var(--gold3);color:#8a6200}
+.st-reviewing{background:#e8eef9;color:#2f4f8a}
+.st-in_progress{background:var(--g3);color:var(--g)}
+.st-completed{background:#dff3e6;color:#16723f}
+.st-cancelled{background:#f1f1f1;color:#6b7280}
+:root[data-theme=dark] .st-new{color:var(--gold2)} :root[data-theme=dark] .st-reviewing{background:#1b2638;color:#9db8e8}
+:root[data-theme=dark] .st-completed{background:#143322;color:#6fd59a} :root[data-theme=dark] .st-cancelled{background:#222;color:#9aa}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .st-new{color:var(--gold2)}:root:not([data-theme=light]) .st-reviewing{background:#1b2638;color:#9db8e8}
+:root:not([data-theme=light]) .st-completed{background:#143322;color:#6fd59a}:root:not([data-theme=light]) .st-cancelled{background:#222;color:#9aa}}
+
+/* بطاقة */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+
+/* الشعار */
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;color:var(--ink)}
+.logo-crop{position:relative;display:inline-block;height:40px;aspect-ratio:596/716;overflow:hidden;flex:none}
+.logo-crop img{position:absolute;left:-78.9%;top:-14.5%;height:143%;width:auto;max-width:none}
+.top .logo-crop{height:48px}
+.logo-fb{display:inline-grid;place-items:center;background:var(--g);color:var(--gold2);border-radius:10px 10px 4px 4px;font:900 17px/1 inherit;font-family:inherit;width:40px;height:44px}
+.brand small{display:block;font-weight:500;font-size:12px;color:var(--muted);letter-spacing:.02em}
+
+/* شريط الوضع التجريبي */
+.demo-bar{background:var(--gold3);color:var(--ink);font-size:13px;padding:8px 20px;text-align:center;border-bottom:1px solid var(--line)}
+.demo-bar button{font:inherit;font-weight:700;background:none;border:0;color:var(--g);text-decoration:underline;cursor:pointer;padding:0 4px}
+
+/* إشعارات */
+#toasts{position:fixed;inset-inline-start:50%;bottom:20px;transform:translateX(-50%);display:grid;gap:8px;z-index:200;width:min(92vw,420px)}
+[dir=rtl] #toasts{transform:translateX(50%)}
+.toast{background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:10px;font-weight:600;font-size:15px;box-shadow:var(--sh);transition:opacity .4s,transform .4s}
+.toast.err{background:var(--danger);color:#fff}
+.toast.out{opacity:0;transform:translateY(8px)}
+
+/* نافذة */
+.modal-wrap{position:fixed;inset:0;background:rgba(5,15,10,.55);display:grid;place-items:center;z-index:150;padding:16px}
+.modal{position:relative;background:var(--card);border-radius:16px;padding:26px;width:min(560px,100%);max-height:90vh;overflow:auto;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.modal h3{margin-inline-end:40px}
+.modal-x{position:absolute;top:14px;inset-inline-end:14px}
+.row-end{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
+
+.spin{width:18px;height:18px;border:2.5px solid currentColor;border-inline-end-color:transparent;border-radius:50%;animation:sp .7s linear infinite;display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* ============ لوحة التطبيق (العميل والأدمن) ============ */
+.app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh;background:var(--bg2)}
+.side{background:var(--hero);color:#fff;padding:22px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.side .brand{color:#fff;margin:0 8px 22px}.side .brand small{color:rgba(255,255,255,.6)}
+.nav-i{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:10px;color:rgba(255,255,255,.78);text-decoration:none;font-weight:600;border:0;background:none;font:inherit;font-weight:600;cursor:pointer;text-align:start;width:100%}
+.nav-i:hover{background:rgba(255,255,255,.07);color:#fff}
+.nav-i.on{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 3px 0 0 var(--gold2)}
+[dir=rtl] .nav-i.on{box-shadow:inset -3px 0 0 var(--gold2)}
+.nav-i .cnt{margin-inline-start:auto;background:var(--gold);color:#1c1300;font-size:12px;font-weight:800;border-radius:999px;padding:1px 8px}
+.side .foot{margin-top:auto;border-top:1px solid rgba(255,255,255,.12);padding-top:14px}
+.who{display:flex;align-items:center;gap:10px;padding:6px 8px 12px}
+.av{width:38px;height:38px;border-radius:50%;background:var(--gold);color:#1c1300;display:grid;place-items:center;font-weight:800;flex:none}
+.who b{display:block;font-size:14px;line-height:1.3}.who span{font-size:12px;color:rgba(255,255,255,.6);overflow:hidden;text-overflow:ellipsis;display:block}
+.main{padding:28px clamp(16px,3vw,40px) 60px}
+.mtop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+.mtop h1{font-size:clamp(22px,3vw,28px);margin:0}
+.mtop .tools{display:flex;gap:8px;align-items:center}
+.mob-top{display:none}
+@media(max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .side{position:fixed;inset-block:0;inset-inline-start:0;width:280px;z-index:120;transform:translateX(-100%);transition:transform .25s}
+  [dir=rtl] .side{transform:translateX(100%)}
+  .side.open{transform:none!important}
+  .mob-top{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--hero);color:#fff;position:sticky;top:0;z-index:100}
+  .mob-top .brand{color:#fff}
+  .mob-top .icon-btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.25)}
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:110}
+}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{padding:18px 20px}
+.stat .n{font-size:32px;font-weight:900;line-height:1.1;color:var(--g)}
+.stat .l{color:var(--muted);font-size:14px;font-weight:600}
+.stat.hi{background:var(--g);border-color:var(--g);color:#fff}.stat.hi .n{color:var(--gold2)}.stat.hi .l{color:rgba(255,255,255,.75)}
+
+.panel{padding:20px}
+.panel-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.panel-h h2{font-size:18px;margin:0}
+
+/* جدول */
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{font-size:13px;color:var(--muted);font-weight:700;text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr.clk{cursor:pointer}.tbl tr.clk:hover td{background:var(--bg2)}
+.tbl .refc{font-weight:800;color:var(--g);white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+@media(max-width:700px){
+  .tbl thead{display:none}.tbl tr{display:grid;padding:12px 0;border-bottom:1px solid var(--line)}
+  .tbl td{border:0;padding:3px 4px;display:flex;gap:10px}
+  .tbl td::before{content:attr(data-l);color:var(--muted);font-size:13px;min-width:6.5em;font-weight:600}
+}
+.empty{text-align:center;padding:40px 20px;color:var(--muted)}
+.empty .ic{width:44px;height:44px;color:var(--line);margin-bottom:8px}
+
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.filters input,.filters select{width:auto;flex:1 1 180px;min-height:42px}
+
+/* تفاصيل الطلب + المحادثة */
+.req-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;padding-inline-end:48px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin:16px 0;padding:16px;background:var(--bg2);border-radius:12px}
+.kv div span{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.kv div b{font-weight:700;overflow-wrap:anywhere}
+@media(max-width:520px){.kv{grid-template-columns:minmax(0,1fr)}}
+.thread{display:flex;flex-direction:column;gap:10px;max-height:340px;overflow:auto;padding:4px 2px;margin-bottom:12px}
+.msg{max-width:85%;padding:10px 14px;border-radius:14px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg time{display:block;font-size:12px;opacity:.65;margin-top:4px}
+.msg.me{align-self:flex-end;background:var(--g);color:#fff;border-end-end-radius:4px}
+.msg.them{align-self:flex-start;background:var(--bg2);border:1px solid var(--line);border-end-start-radius:4px}
+.msg.sys{align-self:center;background:none;color:var(--muted);font-size:13px;padding:2px}
+.compose{display:flex;gap:8px}.compose textarea{min-height:46px;height:46px}
+.steps{display:flex;gap:0;margin:14px 0 4px}
+.steps div{flex:1;text-align:center;font-size:12px;color:var(--muted);position:relative;padding-top:22px;font-weight:600}
+.steps div::before{content:"";position:absolute;top:6px;inset-inline:0;height:3px;background:var(--line)}
+.steps div::after{content:"";position:absolute;top:0;inset-inline-start:calc(50% - 7px);width:14px;height:14px;border-radius:50%;background:var(--card);border:3px solid var(--line)}
+.steps div.done{color:var(--g)}.steps div.done::before{background:var(--g)}.steps div.done::after{background:var(--g);border-color:var(--g)}
+.steps div.now::after{border-color:var(--gold);background:var(--gold)}
+
+</style>
 <style>
 .auth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100vh}
 .a-side{background:var(--hero);color:#fff;padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;position:relative;overflow:hidden}
@@ -122,11 +306,486 @@
   </main>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="assets/config.js"></script>
-<script src="assets/data.js"></script>
-<script src="assets/api.js"></script>
-<script src="assets/ui.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script>
+/* ============================================================
+   Business Gate — إعدادات الموقع
+   عدّل القيم هنا فقط. اقرأ README.md لخطوات الإعداد.
+   ============================================================ */
+window.BG_CONFIG = {
+  // من لوحة Supabase: زر Connect أعلى الصفحة، أو Settings → API Keys
+  // SUPABASE_ANON_KEY: الصق الـ Publishable key (يبدأ بـ sb_publishable_) أو مفتاح anon القديم (يبدأ بـ eyJ)
+  // اتركهما فارغين لتشغيل الموقع بالوضع التجريبي (البيانات تُحفظ في المتصفح فقط)
+  SUPABASE_URL: "https://evxufftttsvrawsikxey.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_Tg5Wl_eVwI3uuBB6Xu9OaA_IcB-HvRT",
+
+  // إيميل الأدمن الوحيد. أي إيميل غيره يُعامل كعميل.
+  // مهم: نفس الإيميل مكتوب في supabase/schema.sql، غيّره بالمكانين.
+  ADMIN_EMAIL: "Rahudieb@bznsgate.net",
+
+  // رقم واتساب بدون + أو مسافات
+  WHATSAPP: "97455277243",
+
+  // اختياري: يرسل لك إيميل تنبيه عند كل طلب جديد (نفس فورم Formspree الحالي)
+  // اتركه فارغاً لإيقاف التنبيه
+  FORMSPREE_URL: "https://formspree.io/f/moeaewjg"
+};
+</script>
+<script>
+/* بيانات الخدمات والحالات — مصدر واحد تستخدمه كل الصفحات */
+window.BG_DATA = {
+  services: [
+    {
+      id: "company-formation", icon: "building",
+      ar: { t: "تأسيس الشركات", s: "من اختيار نوع الكيان حتى استلام السجل التجاري.",
+        d: "نحدد معك الشكل القانوني الأنسب لنشاطك وعدد الشركاء، نجهّز عقد التأسيس، ونتابع المعاملة مع الجهات المختصة حتى صدور السجل التجاري والرخصة.",
+        q: "نوع الشركة المراد تأسيسها" },
+      en: { t: "Company formation", s: "From choosing the entity type to receiving your CR.",
+        d: "We help you pick the right legal form for your activity and partners, prepare the articles of association, and follow the file with the authorities until your commercial registration and licence are issued.",
+        q: "Type of company" },
+      subs: [
+        ["llc", "شركة ذات مسؤولية محدودة (W.L.L / L.L.C)", "Limited Liability Company (W.L.L / L.L.C)"],
+        ["one-person", "شركة الشخص الواحد", "Single Person Company"],
+        ["foreign-branch", "فرع شركة أجنبية", "Foreign Company Branch"],
+        ["free-zone", "شركة في المناطق الحرة (QFZ / QFC)", "Free Zone Entity (QFZ / QFC)"],
+        ["holding", "شركة قابضة", "Holding Company"],
+        ["sole-proprietorship", "مؤسسة فردية", "Sole Proprietorship"],
+        ["other-comp", "نوع آخر / غير محدد بعد", "Other / Not decided yet"]
+      ]
+    },
+    {
+      id: "investment-evaluation", icon: "chart",
+      ar: { t: "التقييم الاستثماري", s: "اعرف قيمة الفرصة ومخاطرها قبل أن تدفع.",
+        d: "فحص مالي وقانوني للشركة أو المشروع قبل الشراء أو الدخول كشريك، مع تقرير يوضح القيمة العادلة والمخاطر ومؤشرات الربحية.",
+        q: "مجال التقييم" },
+      en: { t: "Investment evaluation", s: "Know the value and the risk before you commit.",
+        d: "Financial and legal review of a company or project before you buy in or partner, with a report on fair value, risks and profitability indicators.",
+        q: "Evaluation scope" },
+      subs: [
+        ["due-diligence", "فحص نافي للجهالة (Due Diligence)", "Financial & Legal Due Diligence"],
+        ["risk-assessment", "تقييم مخاطر الاستثمار", "Investment Risk Assessment"],
+        ["company-valuation", "تقييم القيمة العادلة للشركة", "Company Fair Valuation"],
+        ["asset-evaluation", "تقييم الأصول والمشاريع", "Assets & Projects Valuation"],
+        ["other-eval", "استشارة تقييم أخرى", "Other valuation service"]
+      ]
+    },
+    {
+      id: "legal-registration", icon: "scale",
+      ar: { t: "التسجيل القانوني والتراخيص", s: "عقود، سجلات، تراخيص وعلامات تجارية.",
+        d: "صياغة العقود وتعديل عقد التأسيس، استخراج وتجديد السجل التجاري والرخصة البلدية، توثيق عقود الإيجار، وتسجيل العلامة التجارية.",
+        q: "نوع الإجراء القانوني" },
+      en: { t: "Legal & licensing", s: "Contracts, registrations, licences and trademarks.",
+        d: "Contract drafting and MOA amendments, issuing and renewing the commercial registration and municipal licence, lease attestation, and trademark registration.",
+        q: "Type of procedure" },
+      subs: [
+        ["contract-drafting", "صياغة ومراجعة العقود وتعديل عقد التأسيس", "Contract Drafting & MOA Amendment"],
+        ["cr-licensing", "استخراج/تجديد السجل التجاري والترخيص البلدي", "Commercial Registration & Municipal Licence"],
+        ["lease-attestation", "توثيق عقود إيجار المكاتب", "Office Lease Attestation"],
+        ["trademark-brand", "تسجيل العلامات التجارية والملكية الفكرية", "Trademark & Intellectual Property"],
+        ["other-legal", "إجراء قانوني آخر", "Other legal procedure"]
+      ]
+    },
+    {
+      id: "feasibility-study", icon: "study",
+      ar: { t: "دراسة الجدوى الاقتصادية", s: "أرقام واضحة تساعدك تقرر: تبدأ أو لا.",
+        d: "دراسة السوق والمنافسين، تقدير التكاليف والإيرادات، ونموذج مالي يبيّن متى يسترد المشروع رأس ماله. مناسبة للتمويل البنكي وعرضها على الشركاء.",
+        q: "نوع الدراسة" },
+      en: { t: "Feasibility studies", s: "Clear numbers to help you decide.",
+        d: "Market and competitor research, cost and revenue estimates, and a financial model showing the payback period. Suitable for bank financing and partners.",
+        q: "Study type" },
+      subs: [
+        ["full-feasibility", "دراسة جدوى اقتصادية متكاملة", "Comprehensive Feasibility Study"],
+        ["market-research", "دراسة وتحليل السوق والمنافسين", "Market & Competitor Analysis"],
+        ["business-plan", "إعداد خطة عمل (Business Plan)", "Business Plan"],
+        ["financial-model", "النموذج المالي فقط", "Financial Model Only"],
+        ["other-feasibility", "دراسة خاصة أخرى", "Custom study"]
+      ]
+    },
+    {
+      id: "financial-consulting", icon: "wallet",
+      ar: { t: "استشارات مالية وإدارية", s: "ضبط المصاريف والهيكل قبل أن يكبر الخلل.",
+        d: "موازنات وتخطيط مالي، إعادة هيكلة الإدارة والأقسام، خفض تكاليف التشغيل، وأنظمة حوكمة تحدد الصلاحيات والمسؤوليات.",
+        q: "مجال الاستشارة" },
+      en: { t: "Financial & management advisory", s: "Fix costs and structure before problems grow.",
+        d: "Budgeting and financial planning, organisational restructuring, operating-cost reduction, and governance frameworks that define authority and responsibility.",
+        q: "Advisory area" },
+      subs: [
+        ["restructuring", "إعادة الهيكلة الإدارية والمالية", "Administrative & Financial Restructuring"],
+        ["budgeting-planning", "التخطيط المالي والموازنات", "Financial Planning & Budgeting"],
+        ["operational-efficiency", "تحسين كفاءة التشغيل وتقليل التكاليف", "Operational Efficiency & Cost Reduction"],
+        ["governance", "الحوكمة والتنظيم", "Corporate Governance"],
+        ["other-financial", "استشارة مالية/إدارية أخرى", "Other advisory"]
+      ]
+    },
+    {
+      id: "talent-management", icon: "people",
+      ar: { t: "التوظيف واستقطاب الكفاءات", s: "الشخص المناسب في المكان المناسب.",
+        d: "البحث عن الموظفين والقيادات التنفيذية، تقييم الفريق الحالي، وبناء الهيكل التنظيمي وسياسات الموارد البشرية.",
+        q: "مجال التوظيف" },
+      en: { t: "Talent & recruitment", s: "The right people in the right roles.",
+        d: "Sourcing staff and executives, assessing your current team, and building the organisational structure and HR policies.",
+        q: "Recruitment area" },
+      subs: [
+        ["executive-search", "توظيف الكفاءات والقيادات التنفيذية", "Executive & Talent Acquisition"],
+        ["skills-assessment", "تقييم وتطوير الكادر الوظيفي", "Workforce Assessment & Development"],
+        ["hr-structuring", "الهياكل التنظيمية وسياسات التوظيف", "Org Structure & HR Policies"],
+        ["hr-advisory", "استشارات الموارد البشرية (HR)", "HR Advisory"],
+        ["other-talent", "خدمة توظيف أخرى", "Other talent service"]
+      ]
+    },
+    {
+      id: "business-growth", icon: "globe",
+      ar: { t: "دعم نمو الأعمال والاستثمار", s: "توسّع داخل قطر وخارجها بخطوات محسوبة.",
+        d: "خطط التوسع وفتح فروع جديدة، البحث عن شركاء ومستثمرين، حلول الامتياز التجاري (Franchise)، واستشارات شهرية مستمرة.",
+        q: "نوع الدعم" },
+      en: { t: "Business growth support", s: "Expand in Qatar and abroad, step by step.",
+        d: "Expansion plans and new branches, partner and investor matchmaking, franchising solutions, and ongoing monthly advisory.",
+        q: "Support type" },
+      subs: [
+        ["expansion-strategy", "التوسع والتطوير الاستثماري", "Expansion & Scale-up"],
+        ["matchmaking", "البحث عن شركاء ومستثمرين", "Investor & Partner Matchmaking"],
+        ["franchising", "حلول الامتياز التجاري (Franchise)", "Franchising Solutions"],
+        ["retained-advisory", "استشارات استراتيجية شهرية", "Ongoing Monthly Advisory"],
+        ["other-growth", "دعم آخر", "Other support"]
+      ]
+    }
+  ],
+
+  statuses: {
+    new:         { ar: "جديد",          en: "New" },
+    reviewing:   { ar: "قيد المراجعة",  en: "Under review" },
+    in_progress: { ar: "قيد التنفيذ",   en: "In progress" },
+    completed:   { ar: "مكتمل",         en: "Completed" },
+    cancelled:   { ar: "ملغي",          en: "Cancelled" }
+  },
+
+  contactPrefs: { whatsapp: "واتساب", call: "اتصال هاتفي", email: "بريد إلكتروني", meeting: "اجتماع في المكتب" }
+};
+
+window.BG_DATA.service = id => window.BG_DATA.services.find(s => s.id === id);
+window.BG_DATA.subName = (sid, sub, lang = "ar") => {
+  const s = window.BG_DATA.service(sid); if (!s) return sub || "";
+  const x = s.subs.find(v => v[0] === sub); return x ? (lang === "en" ? x[2] : x[1]) : (sub || "");
+};
+
+/* ============================================================
+   طبقة البيانات: Supabase (حقيقي) أو وضع تجريبي (المتصفح فقط)
+   كل الصفحات تتعامل مع window.BG فقط
+   ============================================================ */
+(function () {
+  const C = window.BG_CONFIG;
+  const ADMIN = (C.ADMIN_EMAIL || "").trim().toLowerCase();
+  const live = !!(C.SUPABASE_URL && C.SUPABASE_ANON_KEY && window.supabase);
+  const isAdminEmail = e => !!e && e.trim().toLowerCase() === ADMIN;
+  const base = location.href.replace(/[^/]*([?#].*)?$/, "");
+
+  async function notify(subject, fields) {
+    if (!C.FORMSPREE_URL || !live) return;
+    try {
+      await fetch(C.FORMSPREE_URL, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ _subject: subject, ...fields }) });
+    } catch (e) { /* التنبيه اختياري */ }
+  }
+
+  /* ---------------- Supabase ---------------- */
+  function liveApi() {
+    const sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY);
+    const ok = r => { if (r.error) throw new Error(r.error.message); return r.data; };
+    let me = null;
+    const api = {
+      mode: "live", sb,
+      async session() {
+        const { data } = await sb.auth.getSession();
+        const u = data.session && data.session.user;
+        if (!u) return (me = null);
+        const p = await sb.from("profiles").select("*").eq("id", u.id).maybeSingle();
+        me = { id: u.id, email: u.email, profile: p.data || {}, admin: isAdminEmail(u.email) };
+        return me;
+      },
+      async signUp({ email, password, full_name, phone, company }) {
+        const r = await sb.auth.signUp({ email, password,
+          options: { data: { full_name, phone, company }, emailRedirectTo: base + "account.html" } });
+        ok(r); return { needsConfirm: !r.data.session };
+      },
+      async signIn(email, password) { ok(await sb.auth.signInWithPassword({ email, password })); return api.session(); },
+      async signOut() { await sb.auth.signOut(); me = null; },
+      async resetPassword(email) { ok(await sb.auth.resetPasswordForEmail(email, { redirectTo: base + "login.html#reset" })); },
+      async setNewPassword(pw) { ok(await sb.auth.updateUser({ password: pw })); },
+      onRecovery(cb) { sb.auth.onAuthStateChange(e => { if (e === "PASSWORD_RECOVERY") cb(); }); },
+      async updateProfile(f) { ok(await sb.from("profiles").update(f).eq("id", me.id)); Object.assign(me.profile, f); },
+      async myRequests() { return ok(await sb.from("requests").select("*").order("created_at", { ascending: false })); },
+      async createRequest(r) {
+        const row = ok(await sb.from("requests").insert({ ...r, user_id: me.id }).select().single());
+        const s = window.BG_DATA.service(r.service);
+        notify("طلب استشارة جديد BG-" + row.id, { ref: "BG-" + row.id, name: me.profile.full_name, email: me.email,
+          phone: me.profile.phone, service: s ? s.ar.t : r.service, sub: window.BG_DATA.subName(r.service, r.sub_service), details: r.details });
+        return row;
+      },
+      async cancelRequest(id) { ok(await sb.rpc("cancel_request", { rid: id })); },
+      async messages(rid) { return ok(await sb.from("messages").select("*").eq("request_id", rid).order("created_at")); },
+      async sendMessage(rid, body) {
+        return ok(await sb.from("messages").insert({ request_id: rid, sender_id: me.id, is_admin: me.admin, body, kind: "msg" }).select().single());
+      },
+      async createLead(l) { ok(await sb.from("leads").insert(l)); notify("طلب تواصل من الموقع", l); },
+      // ---- أدمن ----
+      async allRequests() {
+        return ok(await sb.from("requests").select("*, profiles(full_name,email,phone,company)").order("created_at", { ascending: false }));
+      },
+      async setStatus(id, status) {
+        ok(await sb.from("requests").update({ status, updated_at: new Date().toISOString() }).eq("id", id));
+        ok(await sb.from("messages").insert({ request_id: id, sender_id: me.id, is_admin: true, body: status, kind: "status" }));
+      },
+      async allClients() { return ok(await sb.from("profiles").select("*, requests(count)").order("created_at", { ascending: false })); },
+      async allLeads() { return ok(await sb.from("leads").select("*").order("created_at", { ascending: false })); },
+      async setLeadStatus(id, status) { ok(await sb.from("leads").update({ status }).eq("id", id)); }
+    };
+    return api;
+  }
+
+  /* ---------------- الوضع التجريبي ---------------- */
+  function demoApi() {
+    const KEY = "bg_demo_v1";
+    let mem = null;
+    const now = () => new Date().toISOString();
+    const ago = (d, h = 0) => new Date(Date.now() - d * 864e5 - h * 36e5).toISOString();
+    const uid = () => Math.random().toString(36).slice(2, 10);
+    function seed() {
+      const u = [
+        { id: "u1", email: "khalid@example.com", password: "demo1234", full_name: "خالد المهندي", phone: "+974 5512 3301", company: "مطاعم الساحل", created_at: ago(20) },
+        { id: "u2", email: "sara@example.com", password: "demo1234", full_name: "سارة العبدالله", phone: "+974 6634 8810", company: "", created_at: ago(9) },
+        { id: "u3", email: "omar@example.com", password: "demo1234", full_name: "Omar Haddad", phone: "+962 79 555 1203", company: "Haddad Trading", created_at: ago(3) }
+      ];
+      const r = [
+        { id: 1041, user_id: "u1", service: "company-formation", sub_service: "llc", details: "نريد تأسيس شركة مطاعم بشريكين، قطري وأجنبي. ما نسبة الملكية المسموحة وما المستندات المطلوبة؟", contact_pref: "whatsapp", preferred_time: "مساءً", status: "in_progress", created_at: ago(18), updated_at: ago(4) },
+        { id: 1042, user_id: "u2", service: "feasibility-study", sub_service: "full-feasibility", details: "مشروع حضانة أطفال في الوكرة، أحتاج دراسة لتقديمها للبنك.", contact_pref: "call", preferred_time: "صباحاً", status: "reviewing", created_at: ago(8), updated_at: ago(7) },
+        { id: 1043, user_id: "u3", service: "company-formation", sub_service: "foreign-branch", details: "We are a Jordanian trading company and want to open a branch in Doha.", contact_pref: "email", preferred_time: "", status: "new", created_at: ago(1, 3), updated_at: ago(1, 3) },
+        { id: 1044, user_id: "u1", service: "legal-registration", sub_service: "trademark-brand", details: "تسجيل العلامة التجارية للمطعم.", contact_pref: "whatsapp", preferred_time: "", status: "completed", created_at: ago(30), updated_at: ago(15) }
+      ];
+      const m = [
+        { id: uid(), request_id: 1041, is_admin: true, kind: "status", body: "reviewing", created_at: ago(17) },
+        { id: uid(), request_id: 1041, is_admin: true, kind: "msg", body: "أهلاً خالد، استلمنا طلبك. نحتاج صورة جوازات الشريكين والاسم التجاري المقترح.", created_at: ago(17) },
+        { id: uid(), request_id: 1041, is_admin: false, kind: "msg", body: "تمام، أرسلتها على الواتساب.", created_at: ago(16) },
+        { id: uid(), request_id: 1041, is_admin: true, kind: "status", body: "in_progress", created_at: ago(4) },
+        { id: uid(), request_id: 1042, is_admin: true, kind: "status", body: "reviewing", created_at: ago(7) },
+        { id: uid(), request_id: 1044, is_admin: true, kind: "status", body: "completed", created_at: ago(15) }
+      ];
+      const l = [{ id: uid(), full_name: "محمد الكواري", phone: "+974 3300 1122", email: "m@example.com", service: "business-growth", details: "أبحث عن مستثمر لمشروع قائم.", status: "new", created_at: ago(0, 5) }];
+      return { users: u, requests: r, messages: m, leads: l, session: null, seq: 1044 };
+    }
+    const load = () => {
+      if (mem) return mem;
+      try { mem = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+      if (!mem) mem = seed();
+      return mem;
+    };
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} };
+    const wait = (v) => new Promise(r => setTimeout(() => r(v), 150));
+    const cur = () => { const d = load(); return d.users.find(u => u.id === d.session) || (d.session === "admin" ? adminUser() : null); };
+    const adminUser = () => ({ id: "admin", email: C.ADMIN_EMAIL, full_name: "إدارة بيزنس جيت" });
+    const pub = u => u && ({ full_name: u.full_name, email: u.email, phone: u.phone, company: u.company });
+    const err = m => { throw new Error(m); };
+
+    return {
+      mode: "demo",
+      reset() { try { localStorage.removeItem(KEY); } catch (e) {} mem = null; },
+      async session() {
+        const u = cur(); if (!u) return wait(null);
+        return wait({ id: u.id, email: u.email, profile: { full_name: u.full_name, phone: u.phone || "", company: u.company || "" }, admin: u.id === "admin" });
+      },
+      async signUp({ email, password, full_name, phone, company }) {
+        const d = load(); email = email.trim().toLowerCase();
+        if (isAdminEmail(email)) err("هذا الإيميل محجوز للإدارة.");
+        if (d.users.some(u => u.email === email)) err("User already registered");
+        const u = { id: uid(), email, password, full_name, phone, company, created_at: now() };
+        d.users.push(u); d.session = u.id; save(); return wait({ needsConfirm: false });
+      },
+      async signIn(email, password) {
+        const d = load(); email = email.trim().toLowerCase();
+        if (isAdminEmail(email)) { d.session = "admin"; save(); return this.session(); }
+        const u = d.users.find(x => x.email === email && x.password === password);
+        if (!u) err("Invalid login credentials");
+        d.session = u.id; save(); return this.session();
+      },
+      async signOut() { load().session = null; save(); },
+      async resetPassword() { return wait(); },
+      async setNewPassword() { return wait(); },
+      onRecovery() {},
+      async updateProfile(f) { const u = cur(); Object.assign(u, f); save(); return wait(); },
+      async myRequests() { const u = cur(); return wait(load().requests.filter(r => r.user_id === u.id).sort((a, b) => b.id - a.id)); },
+      async createRequest(r) {
+        const d = load(), u = cur(); const row = { ...r, id: ++d.seq, user_id: u.id, status: "new", created_at: now(), updated_at: now() };
+        d.requests.push(row); save(); return wait(row);
+      },
+      async cancelRequest(id) {
+        const r = load().requests.find(x => x.id === id);
+        if (!r || r.status !== "new") err("لا يمكن إلغاء الطلب بعد بدء مراجعته.");
+        r.status = "cancelled"; r.updated_at = now(); load().messages.push({ id: uid(), request_id: id, is_admin: false, kind: "status", body: "cancelled", created_at: now() }); save();
+      },
+      async messages(rid) { return wait(load().messages.filter(m => m.request_id === rid).sort((a, b) => a.created_at < b.created_at ? -1 : 1)); },
+      async sendMessage(rid, body) {
+        const u = cur(); const m = { id: uid(), request_id: rid, sender_id: u.id, is_admin: u.id === "admin", kind: "msg", body, created_at: now() };
+        load().messages.push(m); save(); return wait(m);
+      },
+      async createLead(l) { load().leads.push({ ...l, id: uid(), status: "new", created_at: now() }); save(); return wait(); },
+      async allRequests() {
+        const d = load(); return wait(d.requests.map(r => ({ ...r, profiles: pub(d.users.find(u => u.id === r.user_id)) })).sort((a, b) => b.id - a.id));
+      },
+      async setStatus(id, status) {
+        const r = load().requests.find(x => x.id === id); r.status = status; r.updated_at = now();
+        load().messages.push({ id: uid(), request_id: id, is_admin: true, kind: "status", body: status, created_at: now() }); save(); return wait();
+      },
+      async allClients() {
+        const d = load(); return wait(d.users.map(u => ({ id: u.id, email: u.email, full_name: u.full_name, phone: u.phone, company: u.company, created_at: u.created_at,
+          requests: [{ count: d.requests.filter(r => r.user_id === u.id).length }] })).sort((a, b) => a.created_at < b.created_at ? 1 : -1));
+      },
+      async allLeads() { return wait([...load().leads].sort((a, b) => a.created_at < b.created_at ? 1 : -1)); },
+      async setLeadStatus(id, status) { const l = load().leads.find(x => x.id === id); l.status = status; save(); return wait(); }
+    };
+  }
+
+  window.BG = live ? liveApi() : demoApi();
+  window.BG.isAdminEmail = isAdminEmail;
+})();
+
+/* أدوات مشتركة: أيقونات، تنسيق، إشعارات، الوضع الليلي */
+(function () {
+  const P = {
+    building: '<path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-5h6v5M9 11h.01M15 11h.01"/>',
+    chart: '<path d="M4 4v16h16M8 14l3-3 3 3 5-6"/><path d="M15 8h4v4"/>',
+    scale: '<path d="M12 4v16M8 20h8M5 7h14M5 7l-2.5 6a2.5 2.5 0 0 0 5 0zM19 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/>',
+    study: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6M8.5 13v-1.5M11 13V9M13.5 13v-2.5"/>',
+    wallet: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2M7 6V4.5h10V6"/>',
+    people: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M21.5 20a6 6 0 0 0-3.5-5.5"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+    arrow: '<path d="M19 12H5m6-6-6 6 6 6"/>',
+    chat: '<path d="M4 19.5 5.3 15A8 8 0 1 1 9 18.7z"/><path d="M9 10.5h6M9 13.5h4"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/>',
+    phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    out: '<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 8l-4 4 4 4M6 12h10"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    list: '<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
+    home: '<path d="M3 11 12 4l9 7M5 10v10h14V10"/>',
+    grid: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+    x: '<path d="M6 6l12 12M18 6 6 18"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    send: '<path d="M20 4 3 11l7 2.5L12.5 21z"/><path d="m10 13.5 4-4"/>',
+    shield: '<path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6z"/><path d="m9 12 2 2 4-4"/>',
+    inbox: '<path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5 5h14l2 8v6H3v-6z"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+    lang: '<path d="M4 5h9M8.5 3v2M6 5c.5 4 3.5 7 7 8M11 5c-.5 4-3.5 7-7 8M13 21l4-9 4 9M14.5 18h5"/>'
+  };
+  const icon = (n, cls = "") => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n] || ""}</svg>`;
+
+  const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmtDate = (iso, withTime) => {
+    if (!iso) return "";
+    const d = new Date(iso);
+    const o = { day: "numeric", month: "short", year: "numeric" };
+    if (withTime) Object.assign(o, { hour: "numeric", minute: "2-digit" });
+    return d.toLocaleString("ar-QA-u-nu-latn", o);
+  };
+  const ago = iso => {
+    const s = (Date.now() - new Date(iso)) / 1000;
+    if (s < 60) return "الآن";
+    if (s < 3600) return "قبل " + Math.floor(s / 60) + " دقيقة";
+    if (s < 86400) return "قبل " + Math.floor(s / 3600) + " ساعة";
+    if (s < 86400 * 7) return "قبل " + Math.floor(s / 86400) + " يوم";
+    return fmtDate(iso);
+  };
+  const badge = st => `<span class="badge st-${esc(st)}">${esc((BG_DATA.statuses[st] || {}).ar || st)}</span>`;
+  const ref = id => "BG-" + id;
+
+  const ERR = {
+    "Invalid login credentials": "الإيميل أو كلمة المرور غير صحيحة.",
+    "User already registered": "هذا الإيميل مسجل مسبقاً. جرّب تسجيل الدخول.",
+    "Email not confirmed": "لم يتم تأكيد الإيميل بعد. افتح رسالة التأكيد في بريدك.",
+    "Password should be at least 6 characters": "كلمة المرور لازم تكون 6 أحرف على الأقل."
+  };
+  const errMsg = e => { const m = (e && e.message) || String(e); return ERR[m] || (/rate limit/i.test(m) ? "محاولات كثيرة، انتظر قليلاً ثم أعد المحاولة." : m); };
+
+  function toast(msg, type = "ok") {
+    let box = document.getElementById("toasts");
+    if (!box) { box = document.createElement("div"); box.id = "toasts"; document.body.appendChild(box); }
+    const t = document.createElement("div"); t.className = "toast " + type; t.textContent = msg; box.appendChild(t);
+    setTimeout(() => t.classList.add("out"), 3200); setTimeout(() => t.remove(), 3700);
+  }
+
+  // الوضع الليلي
+  const root = document.documentElement;
+  const getTheme = () => root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  try { const t = localStorage.getItem("bg_theme"); if (t) root.dataset.theme = t; } catch (e) {}
+  function bindTheme(btn) {
+    if (!btn) return;
+    const paint = () => { btn.innerHTML = icon(getTheme() === "dark" ? "sun" : "moon"); btn.title = getTheme() === "dark" ? "الوضع الفاتح" : "الوضع الليلي"; };
+    paint();
+    btn.addEventListener("click", () => {
+      root.dataset.theme = getTheme() === "dark" ? "light" : "dark";
+      try { localStorage.setItem("bg_theme", root.dataset.theme); } catch (e) {}
+      paint();
+    });
+  }
+
+  // الشعار: logo.png من مستودعك، وإذا ما انوجد يظهر شعار نصي بنفس الألوان
+  // logo.png فيه فراغ شفاف كبير، فنقصّه بإطار حتى يظهر الشعار نفسه بحجم واضح
+  function fixLogos() {
+    document.querySelectorAll("img.logo-img").forEach(img => {
+      const box = document.createElement("span"); box.className = "logo-crop";
+      img.replaceWith(box); box.appendChild(img);
+      const fb = () => { const s = document.createElement("span"); s.className = "logo-fb"; s.textContent = "BG"; box.replaceWith(s); };
+      if (img.complete && !img.naturalWidth) fb(); else img.addEventListener("error", fb);
+    });
+  }
+
+  function demoBanner() {
+    if (BG.mode !== "demo") return;
+    const b = document.createElement("div"); b.className = "demo-bar";
+    b.innerHTML = `وضع تجريبي: البيانات محفوظة في متصفحك فقط. اربط Supabase من <b>BG_CONFIG</b> أعلى الملف لتشغيل الحسابات الحقيقية. <button type="button">مسح بيانات التجربة</button>`;
+    b.querySelector("button").onclick = () => { BG.reset(); location.reload(); };
+    document.body.prepend(b);
+  }
+
+  // نافذة منبثقة بسيطة
+  function modal(html, onMount) {
+    const w = document.createElement("div"); w.className = "modal-wrap";
+    w.innerHTML = `<div class="modal" role="dialog" aria-modal="true"><button class="icon-btn modal-x" aria-label="إغلاق">${icon("x")}</button>${html}</div>`;
+    const close = () => { w.remove(); document.removeEventListener("keydown", k); };
+    const k = e => { if (e.key === "Escape") close(); };
+    w.addEventListener("click", e => { if (e.target === w) close(); });
+    w.querySelector(".modal-x").onclick = close;
+    document.addEventListener("keydown", k);
+    document.body.appendChild(w);
+    onMount && onMount(w.querySelector(".modal"), close);
+    return close;
+  }
+
+  function confirmBox(text, yes = "تأكيد") {
+    return new Promise(res => {
+      modal(`<h3>${esc(text)}</h3><div class="row-end"><button class="btn ghost" data-n>تراجع</button><button class="btn danger" data-y>${esc(yes)}</button></div>`, (m, close) => {
+        m.querySelector("[data-n]").onclick = () => { close(); res(false); };
+        m.querySelector("[data-y]").onclick = () => { close(); res(true); };
+      });
+    });
+  }
+
+  function busy(btn, on) {
+    if (!btn) return;
+    if (on) { btn.dataset.t = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="spin"></span>'; }
+    else { btn.disabled = false; if (btn.dataset.t) btn.innerHTML = btn.dataset.t; }
+  }
+
+  window.UI = { icon, esc, fmtDate, ago, badge, ref, errMsg, toast, bindTheme, fixLogos, demoBanner, modal, confirmBox, busy };
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("[data-icon]").forEach(el => el.insertAdjacentHTML("afterbegin", icon(el.dataset.icon)));
+    fixLogos(); demoBanner(); bindTheme(document.getElementById("themeBtn"));
+  });
+})();
+
+</script>
 <script>
 {
 const $ = s => document.querySelector(s);
