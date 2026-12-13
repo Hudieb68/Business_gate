@@ -97,6 +97,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g);box-s
 .logo-crop img{position:absolute;left:-78.9%;top:-14.5%;height:143%;width:auto;max-width:none}
 .top .logo-crop{height:48px}
 .logo-fb{display:inline-grid;place-items:center;background:var(--g);color:var(--gold2);border-radius:10px 10px 4px 4px;font:900 17px/1 inherit;font-family:inherit;width:40px;height:44px}
+.lang-btn{font:700 14px/1 inherit;font-family:inherit;width:auto;min-width:40px;padding:0 10px}
 .brand small{display:block;font-weight:500;font-size:12px;color:var(--muted);letter-spacing:.02em}
 
 /* شريط الوضع التجريبي */
@@ -234,7 +235,7 @@ section{padding:clamp(56px,8vw,96px) 0}
       <a href="#contact" data-i18n="nContact">تواصل معنا</a>
     </nav>
     <div class="tools">
-      <button class="icon-btn lang-btn t-hide" id="langBtn" type="button">EN</button>
+      <button class="icon-btn lang-btn t-hide" id="langBtn" type="button" data-own="1">EN</button>
       <button class="icon-btn" id="themeBtn" type="button" aria-label="الوضع الليلي"></button>
       <a class="btn ghost sm t-hide acc-link" href="login.html" data-icon="user"><span data-i18n="login">دخول العملاء</span></a>
       <a class="btn pri sm t-hide req-link" href="login.html?next=new" data-i18n="ctaShort">اطلب استشارة</a>
@@ -707,7 +708,7 @@ window.BG_DATA = {
     cancelled:   { ar: "ملغي",          en: "Cancelled" }
   },
 
-  contactPrefs: { whatsapp: "واتساب", call: "اتصال هاتفي", email: "بريد إلكتروني", meeting: "اجتماع في المكتب" }
+  contactPrefs: { whatsapp: ["واتساب", "WhatsApp"], call: ["اتصال هاتفي", "Phone call"], email: ["بريد إلكتروني", "Email"], meeting: ["اجتماع في المكتب", "Office meeting"] }
 };
 
 window.BG_DATA.service = id => window.BG_DATA.services.find(s => s.id === id);
@@ -895,8 +896,23 @@ window.BG_DATA.subName = (sid, sub, lang = "ar") => {
   window.BG.isAdminEmail = isAdminEmail;
 })();
 
-/* أدوات مشتركة: أيقونات، تنسيق، إشعارات، الوضع الليلي */
+/* أدوات مشتركة: اللغة، أيقونات، تنسيق، إشعارات، الوضع الليلي */
 (function () {
+  /* ---------- اللغة: تُحفظ مرة وتنطبق على كل الصفحات ---------- */
+  let lang = "ar";
+  try { lang = localStorage.getItem("bg_lang") === "en" ? "en" : "ar"; } catch (e) {}
+  const L = (a, e) => (lang === "en" ? e : a);
+  const root = document.documentElement;
+  root.lang = lang; root.dir = lang === "en" ? "ltr" : "rtl";
+  function translateStatic() {
+    if (lang !== "en") return;
+    document.querySelectorAll("[data-en]").forEach(el => { el.textContent = el.dataset.en; });
+    document.querySelectorAll("[data-en-ph]").forEach(el => { el.placeholder = el.dataset.enPh; });
+    document.querySelectorAll("[data-en-aria]").forEach(el => { el.setAttribute("aria-label", el.dataset.enAria); });
+    const t = document.querySelector("title[data-en]"); if (t) document.title = t.dataset.en;
+  }
+  function setLang(l) { try { localStorage.setItem("bg_lang", l); } catch (e) {} location.reload(); }
+
   const P = {
     building: '<path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-5h6v5M9 11h.01M15 11h.01"/>',
     chart: '<path d="M4 4v16h16M8 14l3-3 3 3 5-6"/><path d="M15 8h4v4"/>',
@@ -924,37 +940,45 @@ window.BG_DATA.subName = (sid, sub, lang = "ar") => {
     send: '<path d="M20 4 3 11l7 2.5L12.5 21z"/><path d="m10 13.5 4-4"/>',
     shield: '<path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6z"/><path d="m9 12 2 2 4-4"/>',
     inbox: '<path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5 5h14l2 8v6H3v-6z"/>',
-    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
-    lang: '<path d="M4 5h9M8.5 3v2M6 5c.5 4 3.5 7 7 8M11 5c-.5 4-3.5 7-7 8M13 21l4-9 4 9M14.5 18h5"/>'
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'
   };
   const icon = (n, cls = "") => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n] || ""}</svg>`;
 
   const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const fmtDate = (iso, withTime) => {
     if (!iso) return "";
-    const d = new Date(iso);
     const o = { day: "numeric", month: "short", year: "numeric" };
     if (withTime) Object.assign(o, { hour: "numeric", minute: "2-digit" });
-    return d.toLocaleString("ar-QA-u-nu-latn", o);
+    return new Date(iso).toLocaleString(lang === "en" ? "en-GB" : "ar-QA-u-nu-latn", o);
   };
   const ago = iso => {
     const s = (Date.now() - new Date(iso)) / 1000;
-    if (s < 60) return "الآن";
-    if (s < 3600) return "قبل " + Math.floor(s / 60) + " دقيقة";
-    if (s < 86400) return "قبل " + Math.floor(s / 3600) + " ساعة";
-    if (s < 86400 * 7) return "قبل " + Math.floor(s / 86400) + " يوم";
+    if (s < 60) return L("الآن", "just now");
+    if (s < 3600) { const n = Math.floor(s / 60); return L("قبل " + n + " دقيقة", n + " min ago"); }
+    if (s < 86400) { const n = Math.floor(s / 3600); return L("قبل " + n + " ساعة", n + (n > 1 ? " hours" : " hour") + " ago"); }
+    if (s < 86400 * 7) { const n = Math.floor(s / 86400); return L("قبل " + n + " يوم", n + (n > 1 ? " days" : " day") + " ago"); }
     return fmtDate(iso);
   };
-  const badge = st => `<span class="badge st-${esc(st)}">${esc((BG_DATA.statuses[st] || {}).ar || st)}</span>`;
+  const stName = st => ((BG_DATA.statuses[st] || {})[lang] || st);
+  const badge = st => `<span class="badge st-${esc(st)}">${esc(stName(st))}</span>`;
   const ref = id => "BG-" + id;
+  const svcName = id => { const s = BG_DATA.service(id); return s ? s[lang].t : (id === "other" ? L("خدمة أخرى", "Other service") : (id || "-")); };
+  const subName = (sid, sub) => BG_DATA.subName(sid, sub, lang);
+  const cpName = k => { const v = BG_DATA.contactPrefs[k]; return v ? (lang === "en" ? v[1] : v[0]) : "-"; };
 
   const ERR = {
-    "Invalid login credentials": "الإيميل أو كلمة المرور غير صحيحة.",
-    "User already registered": "هذا الإيميل مسجل مسبقاً. جرّب تسجيل الدخول.",
-    "Email not confirmed": "لم يتم تأكيد الإيميل بعد. افتح رسالة التأكيد في بريدك.",
-    "Password should be at least 6 characters": "كلمة المرور لازم تكون 6 أحرف على الأقل."
+    "Invalid login credentials": ["الإيميل أو كلمة المرور غير صحيحة.", "Incorrect email or password."],
+    "User already registered": ["هذا الإيميل مسجل مسبقاً. جرّب تسجيل الدخول.", "This email is already registered. Try signing in."],
+    "Email not confirmed": ["لم يتم تأكيد الإيميل بعد. افتح رسالة التأكيد في بريدك.", "Your email isn't confirmed yet. Open the confirmation email we sent you."],
+    "Password should be at least 6 characters": ["كلمة المرور لازم تكون 6 أحرف على الأقل.", "Password must be at least 6 characters."]
   };
-  const errMsg = e => { const m = (e && e.message) || String(e); return ERR[m] || (/rate limit/i.test(m) ? "محاولات كثيرة، انتظر قليلاً ثم أعد المحاولة." : m); };
+  const errMsg = e => {
+    const m = (e && e.message) || String(e);
+    if (ERR[m]) return L(ERR[m][0], ERR[m][1]);
+    if (/rate limit/i.test(m)) return L("محاولات كثيرة، انتظر قليلاً ثم أعد المحاولة.", "Too many attempts. Please wait a moment and try again.");
+    if (/permission denied/i.test(m)) return L("تعذّر الحفظ بسبب صلاحيات قاعدة البيانات. تواصل مع إدارة الموقع.", "Couldn't save because of a database permission issue. Please contact the site team.");
+    return m;
+  };
 
   function toast(msg, type = "ok") {
     let box = document.getElementById("toasts");
@@ -964,12 +988,11 @@ window.BG_DATA.subName = (sid, sub, lang = "ar") => {
   }
 
   // الوضع الليلي
-  const root = document.documentElement;
   const getTheme = () => root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   try { const t = localStorage.getItem("bg_theme"); if (t) root.dataset.theme = t; } catch (e) {}
   function bindTheme(btn) {
     if (!btn) return;
-    const paint = () => { btn.innerHTML = icon(getTheme() === "dark" ? "sun" : "moon"); btn.title = getTheme() === "dark" ? "الوضع الفاتح" : "الوضع الليلي"; };
+    const paint = () => { btn.innerHTML = icon(getTheme() === "dark" ? "sun" : "moon"); btn.title = getTheme() === "dark" ? L("الوضع الفاتح", "Light mode") : L("الوضع الليلي", "Dark mode"); };
     paint();
     btn.addEventListener("click", () => {
       root.dataset.theme = getTheme() === "dark" ? "light" : "dark";
@@ -977,8 +1000,13 @@ window.BG_DATA.subName = (sid, sub, lang = "ar") => {
       paint();
     });
   }
+  function bindLang(btn) {
+    if (!btn) return;
+    btn.textContent = lang === "en" ? "ع" : "EN";
+    btn.title = lang === "en" ? "العربية" : "English";
+    btn.addEventListener("click", () => setLang(lang === "en" ? "ar" : "en"));
+  }
 
-  // الشعار: logo.png من مستودعك، وإذا ما انوجد يظهر شعار نصي بنفس الألوان
   // logo.png فيه فراغ شفاف كبير، فنقصّه بإطار حتى يظهر الشعار نفسه بحجم واضح
   function fixLogos() {
     document.querySelectorAll("img.logo-img").forEach(img => {
@@ -992,7 +1020,8 @@ window.BG_DATA.subName = (sid, sub, lang = "ar") => {
   function demoBanner() {
     if (BG.mode !== "demo") return;
     const b = document.createElement("div"); b.className = "demo-bar";
-    b.innerHTML = `وضع تجريبي: البيانات محفوظة في متصفحك فقط. اربط Supabase من <b>BG_CONFIG</b> أعلى الملف لتشغيل الحسابات الحقيقية. <button type="button">مسح بيانات التجربة</button>`;
+    b.innerHTML = L("وضع تجريبي: البيانات محفوظة في متصفحك فقط. اربط Supabase من <b>BG_CONFIG</b> لتشغيل الحسابات الحقيقية.",
+      "Demo mode: data is saved in your browser only. Connect Supabase in <b>BG_CONFIG</b> to enable real accounts.") + ` <button type="button">${L("مسح بيانات التجربة", "Reset demo data")}</button>`;
     b.querySelector("button").onclick = () => { BG.reset(); location.reload(); };
     document.body.prepend(b);
   }
@@ -1000,7 +1029,7 @@ window.BG_DATA.subName = (sid, sub, lang = "ar") => {
   // نافذة منبثقة بسيطة
   function modal(html, onMount) {
     const w = document.createElement("div"); w.className = "modal-wrap";
-    w.innerHTML = `<div class="modal" role="dialog" aria-modal="true"><button class="icon-btn modal-x" aria-label="إغلاق">${icon("x")}</button>${html}</div>`;
+    w.innerHTML = `<div class="modal" role="dialog" aria-modal="true"><button class="icon-btn modal-x" aria-label="${L("إغلاق", "Close")}">${icon("x")}</button>${html}</div>`;
     const close = () => { w.remove(); document.removeEventListener("keydown", k); };
     const k = e => { if (e.key === "Escape") close(); };
     w.addEventListener("click", e => { if (e.target === w) close(); });
@@ -1011,9 +1040,9 @@ window.BG_DATA.subName = (sid, sub, lang = "ar") => {
     return close;
   }
 
-  function confirmBox(text, yes = "تأكيد") {
+  function confirmBox(text, yes) {
     return new Promise(res => {
-      modal(`<h3>${esc(text)}</h3><div class="row-end"><button class="btn ghost" data-n>تراجع</button><button class="btn danger" data-y>${esc(yes)}</button></div>`, (m, close) => {
+      modal(`<h3>${esc(text)}</h3><div class="row-end"><button class="btn ghost" data-n>${L("تراجع", "Go back")}</button><button class="btn danger" data-y>${esc(yes || L("تأكيد", "Confirm"))}</button></div>`, (m, close) => {
         m.querySelector("[data-n]").onclick = () => { close(); res(false); };
         m.querySelector("[data-y]").onclick = () => { close(); res(true); };
       });
@@ -1026,10 +1055,20 @@ window.BG_DATA.subName = (sid, sub, lang = "ar") => {
     else { btn.disabled = false; if (btn.dataset.t) btn.innerHTML = btn.dataset.t; }
   }
 
-  window.UI = { icon, esc, fmtDate, ago, badge, ref, errMsg, toast, bindTheme, fixLogos, demoBanner, modal, confirmBox, busy };
+  // زر إظهار/إخفاء كلمة المرور
+  function bindEyes() {
+    document.querySelectorAll(".eye").forEach(b => {
+      b.textContent = L("إظهار", "Show");
+      b.onclick = () => { const i = b.previousElementSibling; const h = i.type === "password"; i.type = h ? "text" : "password"; b.textContent = h ? L("إخفاء", "Hide") : L("إظهار", "Show"); };
+    });
+  }
+
+  translateStatic();
+  window.UI = { lang, L, icon, esc, fmtDate, ago, badge, stName, ref, svcName, subName, cpName, errMsg, toast, bindTheme, fixLogos, demoBanner, modal, confirmBox, busy };
   document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("[data-icon]").forEach(el => el.insertAdjacentHTML("afterbegin", icon(el.dataset.icon)));
-    fixLogos(); demoBanner(); bindTheme(document.getElementById("themeBtn"));
+    fixLogos(); demoBanner(); bindTheme(document.getElementById("themeBtn")); bindEyes();
+    if (!document.getElementById("langBtn")?.dataset.own) bindLang(document.getElementById("langBtn"));
   });
 })();
 

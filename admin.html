@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>لوحة الإدارة | بيزنس جيت</title>
-<meta name="claude:search" content="Business Gate admin console: dashboard of consultation requests by status and service, a filterable requests table with status changes and replies to clients, website contact leads, and a client list.">
+<title data-en="Admin console | Business Gate">لوحة الإدارة | بيزنس جيت</title>
+<meta name="claude:search" content="Business Gate admin console: dashboard of consultation requests by status and service, a filterable requests table with status changes and replies to clients, website contact leads, and a client list, in Arabic or English.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0d462b">
 <link rel="icon" href="logo.png">
@@ -93,6 +93,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g);box-s
 .logo-crop img{position:absolute;left:-78.9%;top:-14.5%;height:143%;width:auto;max-width:none}
 .top .logo-crop{height:48px}
 .logo-fb{display:inline-grid;place-items:center;background:var(--g);color:var(--gold2);border-radius:10px 10px 4px 4px;font:900 17px/1 inherit;font-family:inherit;width:40px;height:44px}
+.lang-btn{font:700 14px/1 inherit;font-family:inherit;width:auto;min-width:40px;padding:0 10px}
 .brand small{display:block;font-weight:500;font-size:12px;color:var(--muted);letter-spacing:.02em}
 
 /* شريط الوضع التجريبي */
@@ -212,25 +213,25 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g);box-s
 </style>
 </head>
 <body>
-<div class="mob-top"><a class="brand" href="index.html"><img class="logo-img" src="logo.png" alt=""><span>لوحة الإدارة</span></a><button class="icon-btn" id="sideBtn" type="button" aria-label="القائمة"></button></div>
+<div class="mob-top"><a class="brand" href="index.html"><img class="logo-img" src="logo.png" alt=""><span data-en="Admin console">لوحة الإدارة</span></a><button class="icon-btn" id="sideBtn" type="button" aria-label="القائمة" data-en-aria="Menu"></button></div>
 <div class="app hide" id="app">
   <aside class="side" id="side">
-    <a class="brand" href="index.html"><img class="logo-img" src="logo.png" alt="بيزنس جيت"><span>بيزنس جيت<small>لوحة الإدارة</small></span></a>
-    <a class="nav-i" href="#dashboard" data-v="dashboard" data-icon="home">نظرة عامة</a>
-    <a class="nav-i" href="#requests" data-v="requests" data-icon="list">طلبات الاستشارة <span class="cnt hide" id="cNew"></span></a>
-    <a class="nav-i" href="#leads" data-v="leads" data-icon="inbox">رسائل الموقع <span class="cnt hide" id="cLeads"></span></a>
-    <a class="nav-i" href="#clients" data-v="clients" data-icon="people">العملاء</a>
+    <a class="brand" href="index.html"><img class="logo-img" src="logo.png" alt=""><span><span data-en="Business Gate">بيزنس جيت</span><small data-en="Admin console">لوحة الإدارة</small></span></a>
+    <a class="nav-i" href="#dashboard" data-v="dashboard" data-icon="home"><span data-en="Overview">نظرة عامة</span></a>
+    <a class="nav-i" href="#requests" data-v="requests" data-icon="list"><span data-en="Consultation requests">طلبات الاستشارة</span> <span class="cnt hide" id="cNew"></span></a>
+    <a class="nav-i" href="#leads" data-v="leads" data-icon="inbox"><span data-en="Website messages">رسائل الموقع</span> <span class="cnt hide" id="cLeads"></span></a>
+    <a class="nav-i" href="#clients" data-v="clients" data-icon="people"><span data-en="Clients">العملاء</span></a>
     <div class="foot">
-      <div class="who"><div class="av">A</div><div><b>الإدارة</b><span id="whoEmail"></span></div></div>
-      <button class="nav-i" id="outBtn" type="button" data-icon="out">تسجيل الخروج</button>
+      <div class="who"><div class="av">A</div><div><b data-en="Admin">الإدارة</b><span id="whoEmail"></span></div></div>
+      <button class="nav-i" id="outBtn" type="button" data-icon="out"><span data-en="Sign out">تسجيل الخروج</span></button>
     </div>
   </aside>
   <main class="main">
-    <div class="mtop"><h1 id="vTitle"></h1><div class="tools"><button class="btn ghost sm" id="refBtn" type="button">تحديث</button><button class="icon-btn" id="themeBtn" type="button" aria-label="الوضع الليلي"></button></div></div>
+    <div class="mtop"><h1 id="vTitle"></h1><div class="tools"><button class="btn ghost sm" id="refBtn" type="button" data-en="Refresh">تحديث</button><button class="icon-btn lang-btn" id="langBtn" type="button">EN</button><button class="icon-btn" id="themeBtn" type="button" aria-label="الوضع الليلي" data-en-aria="Dark mode"></button></div></div>
     <div id="view"></div>
   </main>
 </div>
-<div class="denied hide" id="denied"><div><h1>هذه الصفحة للإدارة فقط</h1><p class="muted">الحساب الحالي ليس حساب الأدمن.</p><a class="btn pri" href="account.html">الذهاب لحسابي</a></div></div>
+<div class="denied hide" id="denied"><div><h1 data-en="This page is for the admin only">هذه الصفحة للإدارة فقط</h1><p class="muted" data-en="The current account is not the admin account.">الحساب الحالي ليس حساب الأدمن.</p><a class="btn pri" href="account.html" data-en="Go to my account">الذهاب لحسابي</a></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script>
@@ -385,7 +386,7 @@ window.BG_DATA = {
     cancelled:   { ar: "ملغي",          en: "Cancelled" }
   },
 
-  contactPrefs: { whatsapp: "واتساب", call: "اتصال هاتفي", email: "بريد إلكتروني", meeting: "اجتماع في المكتب" }
+  contactPrefs: { whatsapp: ["واتساب", "WhatsApp"], call: ["اتصال هاتفي", "Phone call"], email: ["بريد إلكتروني", "Email"], meeting: ["اجتماع في المكتب", "Office meeting"] }
 };
 
 window.BG_DATA.service = id => window.BG_DATA.services.find(s => s.id === id);
@@ -573,8 +574,23 @@ window.BG_DATA.subName = (sid, sub, lang = "ar") => {
   window.BG.isAdminEmail = isAdminEmail;
 })();
 
-/* أدوات مشتركة: أيقونات، تنسيق، إشعارات، الوضع الليلي */
+/* أدوات مشتركة: اللغة، أيقونات، تنسيق، إشعارات، الوضع الليلي */
 (function () {
+  /* ---------- اللغة: تُحفظ مرة وتنطبق على كل الصفحات ---------- */
+  let lang = "ar";
+  try { lang = localStorage.getItem("bg_lang") === "en" ? "en" : "ar"; } catch (e) {}
+  const L = (a, e) => (lang === "en" ? e : a);
+  const root = document.documentElement;
+  root.lang = lang; root.dir = lang === "en" ? "ltr" : "rtl";
+  function translateStatic() {
+    if (lang !== "en") return;
+    document.querySelectorAll("[data-en]").forEach(el => { el.textContent = el.dataset.en; });
+    document.querySelectorAll("[data-en-ph]").forEach(el => { el.placeholder = el.dataset.enPh; });
+    document.querySelectorAll("[data-en-aria]").forEach(el => { el.setAttribute("aria-label", el.dataset.enAria); });
+    const t = document.querySelector("title[data-en]"); if (t) document.title = t.dataset.en;
+  }
+  function setLang(l) { try { localStorage.setItem("bg_lang", l); } catch (e) {} location.reload(); }
+
   const P = {
     building: '<path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-5h6v5M9 11h.01M15 11h.01"/>',
     chart: '<path d="M4 4v16h16M8 14l3-3 3 3 5-6"/><path d="M15 8h4v4"/>',
@@ -602,37 +618,45 @@ window.BG_DATA.subName = (sid, sub, lang = "ar") => {
     send: '<path d="M20 4 3 11l7 2.5L12.5 21z"/><path d="m10 13.5 4-4"/>',
     shield: '<path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6z"/><path d="m9 12 2 2 4-4"/>',
     inbox: '<path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5 5h14l2 8v6H3v-6z"/>',
-    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
-    lang: '<path d="M4 5h9M8.5 3v2M6 5c.5 4 3.5 7 7 8M11 5c-.5 4-3.5 7-7 8M13 21l4-9 4 9M14.5 18h5"/>'
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'
   };
   const icon = (n, cls = "") => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n] || ""}</svg>`;
 
   const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const fmtDate = (iso, withTime) => {
     if (!iso) return "";
-    const d = new Date(iso);
     const o = { day: "numeric", month: "short", year: "numeric" };
     if (withTime) Object.assign(o, { hour: "numeric", minute: "2-digit" });
-    return d.toLocaleString("ar-QA-u-nu-latn", o);
+    return new Date(iso).toLocaleString(lang === "en" ? "en-GB" : "ar-QA-u-nu-latn", o);
   };
   const ago = iso => {
     const s = (Date.now() - new Date(iso)) / 1000;
-    if (s < 60) return "الآن";
-    if (s < 3600) return "قبل " + Math.floor(s / 60) + " دقيقة";
-    if (s < 86400) return "قبل " + Math.floor(s / 3600) + " ساعة";
-    if (s < 86400 * 7) return "قبل " + Math.floor(s / 86400) + " يوم";
+    if (s < 60) return L("الآن", "just now");
+    if (s < 3600) { const n = Math.floor(s / 60); return L("قبل " + n + " دقيقة", n + " min ago"); }
+    if (s < 86400) { const n = Math.floor(s / 3600); return L("قبل " + n + " ساعة", n + (n > 1 ? " hours" : " hour") + " ago"); }
+    if (s < 86400 * 7) { const n = Math.floor(s / 86400); return L("قبل " + n + " يوم", n + (n > 1 ? " days" : " day") + " ago"); }
     return fmtDate(iso);
   };
-  const badge = st => `<span class="badge st-${esc(st)}">${esc((BG_DATA.statuses[st] || {}).ar || st)}</span>`;
+  const stName = st => ((BG_DATA.statuses[st] || {})[lang] || st);
+  const badge = st => `<span class="badge st-${esc(st)}">${esc(stName(st))}</span>`;
   const ref = id => "BG-" + id;
+  const svcName = id => { const s = BG_DATA.service(id); return s ? s[lang].t : (id === "other" ? L("خدمة أخرى", "Other service") : (id || "-")); };
+  const subName = (sid, sub) => BG_DATA.subName(sid, sub, lang);
+  const cpName = k => { const v = BG_DATA.contactPrefs[k]; return v ? (lang === "en" ? v[1] : v[0]) : "-"; };
 
   const ERR = {
-    "Invalid login credentials": "الإيميل أو كلمة المرور غير صحيحة.",
-    "User already registered": "هذا الإيميل مسجل مسبقاً. جرّب تسجيل الدخول.",
-    "Email not confirmed": "لم يتم تأكيد الإيميل بعد. افتح رسالة التأكيد في بريدك.",
-    "Password should be at least 6 characters": "كلمة المرور لازم تكون 6 أحرف على الأقل."
+    "Invalid login credentials": ["الإيميل أو كلمة المرور غير صحيحة.", "Incorrect email or password."],
+    "User already registered": ["هذا الإيميل مسجل مسبقاً. جرّب تسجيل الدخول.", "This email is already registered. Try signing in."],
+    "Email not confirmed": ["لم يتم تأكيد الإيميل بعد. افتح رسالة التأكيد في بريدك.", "Your email isn't confirmed yet. Open the confirmation email we sent you."],
+    "Password should be at least 6 characters": ["كلمة المرور لازم تكون 6 أحرف على الأقل.", "Password must be at least 6 characters."]
   };
-  const errMsg = e => { const m = (e && e.message) || String(e); return ERR[m] || (/rate limit/i.test(m) ? "محاولات كثيرة، انتظر قليلاً ثم أعد المحاولة." : m); };
+  const errMsg = e => {
+    const m = (e && e.message) || String(e);
+    if (ERR[m]) return L(ERR[m][0], ERR[m][1]);
+    if (/rate limit/i.test(m)) return L("محاولات كثيرة، انتظر قليلاً ثم أعد المحاولة.", "Too many attempts. Please wait a moment and try again.");
+    if (/permission denied/i.test(m)) return L("تعذّر الحفظ بسبب صلاحيات قاعدة البيانات. تواصل مع إدارة الموقع.", "Couldn't save because of a database permission issue. Please contact the site team.");
+    return m;
+  };
 
   function toast(msg, type = "ok") {
     let box = document.getElementById("toasts");
@@ -642,12 +666,11 @@ window.BG_DATA.subName = (sid, sub, lang = "ar") => {
   }
 
   // الوضع الليلي
-  const root = document.documentElement;
   const getTheme = () => root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   try { const t = localStorage.getItem("bg_theme"); if (t) root.dataset.theme = t; } catch (e) {}
   function bindTheme(btn) {
     if (!btn) return;
-    const paint = () => { btn.innerHTML = icon(getTheme() === "dark" ? "sun" : "moon"); btn.title = getTheme() === "dark" ? "الوضع الفاتح" : "الوضع الليلي"; };
+    const paint = () => { btn.innerHTML = icon(getTheme() === "dark" ? "sun" : "moon"); btn.title = getTheme() === "dark" ? L("الوضع الفاتح", "Light mode") : L("الوضع الليلي", "Dark mode"); };
     paint();
     btn.addEventListener("click", () => {
       root.dataset.theme = getTheme() === "dark" ? "light" : "dark";
@@ -655,8 +678,13 @@ window.BG_DATA.subName = (sid, sub, lang = "ar") => {
       paint();
     });
   }
+  function bindLang(btn) {
+    if (!btn) return;
+    btn.textContent = lang === "en" ? "ع" : "EN";
+    btn.title = lang === "en" ? "العربية" : "English";
+    btn.addEventListener("click", () => setLang(lang === "en" ? "ar" : "en"));
+  }
 
-  // الشعار: logo.png من مستودعك، وإذا ما انوجد يظهر شعار نصي بنفس الألوان
   // logo.png فيه فراغ شفاف كبير، فنقصّه بإطار حتى يظهر الشعار نفسه بحجم واضح
   function fixLogos() {
     document.querySelectorAll("img.logo-img").forEach(img => {
@@ -670,7 +698,8 @@ window.BG_DATA.subName = (sid, sub, lang = "ar") => {
   function demoBanner() {
     if (BG.mode !== "demo") return;
     const b = document.createElement("div"); b.className = "demo-bar";
-    b.innerHTML = `وضع تجريبي: البيانات محفوظة في متصفحك فقط. اربط Supabase من <b>BG_CONFIG</b> أعلى الملف لتشغيل الحسابات الحقيقية. <button type="button">مسح بيانات التجربة</button>`;
+    b.innerHTML = L("وضع تجريبي: البيانات محفوظة في متصفحك فقط. اربط Supabase من <b>BG_CONFIG</b> لتشغيل الحسابات الحقيقية.",
+      "Demo mode: data is saved in your browser only. Connect Supabase in <b>BG_CONFIG</b> to enable real accounts.") + ` <button type="button">${L("مسح بيانات التجربة", "Reset demo data")}</button>`;
     b.querySelector("button").onclick = () => { BG.reset(); location.reload(); };
     document.body.prepend(b);
   }
@@ -678,7 +707,7 @@ window.BG_DATA.subName = (sid, sub, lang = "ar") => {
   // نافذة منبثقة بسيطة
   function modal(html, onMount) {
     const w = document.createElement("div"); w.className = "modal-wrap";
-    w.innerHTML = `<div class="modal" role="dialog" aria-modal="true"><button class="icon-btn modal-x" aria-label="إغلاق">${icon("x")}</button>${html}</div>`;
+    w.innerHTML = `<div class="modal" role="dialog" aria-modal="true"><button class="icon-btn modal-x" aria-label="${L("إغلاق", "Close")}">${icon("x")}</button>${html}</div>`;
     const close = () => { w.remove(); document.removeEventListener("keydown", k); };
     const k = e => { if (e.key === "Escape") close(); };
     w.addEventListener("click", e => { if (e.target === w) close(); });
@@ -689,9 +718,9 @@ window.BG_DATA.subName = (sid, sub, lang = "ar") => {
     return close;
   }
 
-  function confirmBox(text, yes = "تأكيد") {
+  function confirmBox(text, yes) {
     return new Promise(res => {
-      modal(`<h3>${esc(text)}</h3><div class="row-end"><button class="btn ghost" data-n>تراجع</button><button class="btn danger" data-y>${esc(yes)}</button></div>`, (m, close) => {
+      modal(`<h3>${esc(text)}</h3><div class="row-end"><button class="btn ghost" data-n>${L("تراجع", "Go back")}</button><button class="btn danger" data-y>${esc(yes || L("تأكيد", "Confirm"))}</button></div>`, (m, close) => {
         m.querySelector("[data-n]").onclick = () => { close(); res(false); };
         m.querySelector("[data-y]").onclick = () => { close(); res(true); };
       });
@@ -704,84 +733,96 @@ window.BG_DATA.subName = (sid, sub, lang = "ar") => {
     else { btn.disabled = false; if (btn.dataset.t) btn.innerHTML = btn.dataset.t; }
   }
 
-  window.UI = { icon, esc, fmtDate, ago, badge, ref, errMsg, toast, bindTheme, fixLogos, demoBanner, modal, confirmBox, busy };
+  // زر إظهار/إخفاء كلمة المرور
+  function bindEyes() {
+    document.querySelectorAll(".eye").forEach(b => {
+      b.textContent = L("إظهار", "Show");
+      b.onclick = () => { const i = b.previousElementSibling; const h = i.type === "password"; i.type = h ? "text" : "password"; b.textContent = h ? L("إخفاء", "Hide") : L("إظهار", "Show"); };
+    });
+  }
+
+  translateStatic();
+  window.UI = { lang, L, icon, esc, fmtDate, ago, badge, stName, ref, svcName, subName, cpName, errMsg, toast, bindTheme, fixLogos, demoBanner, modal, confirmBox, busy };
   document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("[data-icon]").forEach(el => el.insertAdjacentHTML("afterbegin", icon(el.dataset.icon)));
-    fixLogos(); demoBanner(); bindTheme(document.getElementById("themeBtn"));
+    fixLogos(); demoBanner(); bindTheme(document.getElementById("themeBtn")); bindEyes();
+    if (!document.getElementById("langBtn")?.dataset.own) bindLang(document.getElementById("langBtn"));
   });
 })();
 
 </script>
 <script>
 {
-const $ = s => document.querySelector(s), esc = UI.esc, icon = UI.icon, D = BG_DATA;
-const LEAD_ST = { new: "جديد", contacted: "تم التواصل", closed: "مغلق" };
+const $ = s => document.querySelector(s), esc = UI.esc, icon = UI.icon, D = BG_DATA, L = UI.L, lang = UI.lang;
+const LEAD_ST = { new: L("جديد", "New"), contacted: L("تم التواصل", "Contacted"), closed: L("مغلق", "Closed") };
 let me, reqs = [], leads = [], clients = [];
 const F = { q: "", st: "", svc: "" };
-const svcName = id => D.service(id) ? D.service(id).ar.t : (id === "other" ? "خدمة أخرى" : id || "-");
 const cname = r => (r.profiles && (r.profiles.full_name || r.profiles.email)) || "-";
 const waLink = p => "https://wa.me/" + String(p || "").replace(/\D/g, "");
 
 function reqTable(list, compact) {
-  if (!list.length) return `<div class="empty">${icon("inbox")}<p>لا توجد طلبات مطابقة.</p></div>`;
-  return `<table class="tbl"><thead><tr><th>رقم الطلب</th><th>العميل</th><th>الخدمة</th>${compact ? "" : "<th>التاريخ</th>"}<th>الحالة</th></tr></thead><tbody>${list.map(r =>
-    `<tr class="clk" data-id="${r.id}" tabindex="0"><td data-l="رقم الطلب" class="refc">${UI.ref(r.id)}</td><td data-l="العميل"><b>${esc(cname(r))}</b>${r.profiles && r.profiles.company ? `<div class="muted small">${esc(r.profiles.company)}</div>` : ""}</td><td data-l="الخدمة">${esc(svcName(r.service))}<div class="muted small">${esc(D.subName(r.service, r.sub_service))}</div></td>${compact ? "" : `<td data-l="التاريخ">${UI.ago(r.created_at)}</td>`}<td data-l="الحالة">${UI.badge(r.status)}</td></tr>`).join("")}</tbody></table>`;
+  if (!list.length) return `<div class="empty">${icon("inbox")}<p>${L("لا توجد طلبات مطابقة.", "No matching requests.")}</p></div>`;
+  const h = [L("رقم الطلب", "Request"), L("العميل", "Client"), L("الخدمة", "Service"), L("التاريخ", "Date"), L("الحالة", "Status")];
+  return `<table class="tbl"><thead><tr><th>${h[0]}</th><th>${h[1]}</th><th>${h[2]}</th>${compact ? "" : `<th>${h[3]}</th>`}<th>${h[4]}</th></tr></thead><tbody>${list.map(r =>
+    `<tr class="clk" data-id="${r.id}" tabindex="0"><td data-l="${h[0]}" class="refc">${UI.ref(r.id)}</td><td data-l="${h[1]}"><b>${esc(cname(r))}</b>${r.profiles && r.profiles.company ? `<div class="muted small">${esc(r.profiles.company)}</div>` : ""}</td><td data-l="${h[2]}">${esc(UI.svcName(r.service))}<div class="muted small">${esc(UI.subName(r.service, r.sub_service))}</div></td>${compact ? "" : `<td data-l="${h[3]}">${UI.ago(r.created_at)}</td>`}<td data-l="${h[4]}">${UI.badge(r.status)}</td></tr>`).join("")}</tbody></table>`;
 }
 
 const V = {
-  dashboard: { t: "نظرة عامة", r() {
+  dashboard: { t: L("نظرة عامة", "Overview"), r() {
     const c = s => reqs.filter(r => r.status === s).length;
     const active = reqs.filter(r => r.status !== "cancelled");
     const max = Math.max(1, ...D.services.map(s => active.filter(r => r.service === s.id).length));
     const newOnes = reqs.filter(r => r.status === "new");
     return `<div class="stats">
-      <div class="card stat hi"><div class="n">${c("new")}</div><div class="l">طلبات جديدة</div></div>
-      <div class="card stat"><div class="n">${c("reviewing") + c("in_progress")}</div><div class="l">قيد العمل</div></div>
-      <div class="card stat"><div class="n">${c("completed")}</div><div class="l">مكتملة</div></div>
-      <div class="card stat"><div class="n">${clients.length}</div><div class="l">العملاء المسجلون</div></div>
+      <div class="card stat hi"><div class="n">${c("new")}</div><div class="l">${L("طلبات جديدة", "New requests")}</div></div>
+      <div class="card stat"><div class="n">${c("reviewing") + c("in_progress")}</div><div class="l">${L("قيد العمل", "In progress")}</div></div>
+      <div class="card stat"><div class="n">${c("completed")}</div><div class="l">${L("مكتملة", "Completed")}</div></div>
+      <div class="card stat"><div class="n">${clients.length}</div><div class="l">${L("العملاء المسجلون", "Registered clients")}</div></div>
     </div>
     <div class="dash">
-      <div class="card panel"><div class="panel-h"><h2>بانتظار الرد</h2><a class="btn ghost sm" href="#requests">كل الطلبات</a></div>${reqTable(newOnes.slice(0, 6), true)}</div>
+      <div class="card panel"><div class="panel-h"><h2>${L("بانتظار الرد", "Awaiting reply")}</h2><a class="btn ghost sm" href="#requests">${L("كل الطلبات", "All requests")}</a></div>${reqTable(newOnes.slice(0, 6), true)}</div>
       <div style="display:grid;gap:20px">
-        <div class="card panel"><div class="panel-h"><h2>الطلبات حسب الخدمة</h2></div><div class="bars">${D.services.map(s => { const n = active.filter(r => r.service === s.id).length;
-          return `<div class="bar-row"><span>${esc(s.ar.t)}</span><div class="bar"><i style="width:${n / max * 100}%"></i></div><b>${n}</b></div>`; }).join("")}</div></div>
-        <div class="card panel"><div class="panel-h"><h2>رسائل الموقع الجديدة</h2><a class="btn ghost sm" href="#leads">عرض</a></div>
-          ${leads.filter(l => l.status === "new").slice(0, 3).map(l => `<div style="padding:10px 0;border-bottom:1px solid var(--line)"><b>${esc(l.full_name)}</b> <span class="muted small">· ${UI.ago(l.created_at)}</span><div class="muted small">${esc(svcName(l.service))}</div></div>`).join("") || '<p class="muted small">لا توجد رسائل جديدة.</p>'}
+        <div class="card panel"><div class="panel-h"><h2>${L("الطلبات حسب الخدمة", "Requests by service")}</h2></div><div class="bars">${D.services.map(s => { const n = active.filter(r => r.service === s.id).length;
+          return `<div class="bar-row"><span>${esc(s[lang].t)}</span><div class="bar"><i style="width:${n / max * 100}%"></i></div><b>${n}</b></div>`; }).join("")}</div></div>
+        <div class="card panel"><div class="panel-h"><h2>${L("رسائل الموقع الجديدة", "New website messages")}</h2><a class="btn ghost sm" href="#leads">${L("عرض", "View")}</a></div>
+          ${leads.filter(l => l.status === "new").slice(0, 3).map(l => `<div style="padding:10px 0;border-bottom:1px solid var(--line)"><b>${esc(l.full_name)}</b> <span class="muted small">· ${UI.ago(l.created_at)}</span><div class="muted small">${esc(UI.svcName(l.service))}</div></div>`).join("") || `<p class="muted small">${L("لا توجد رسائل جديدة.", "No new messages.")}</p>`}
         </div>
       </div>
     </div>`;
   }},
-  requests: { t: "طلبات الاستشارة", r() {
-    return `<div class="filters"><input id="fq" type="search" placeholder="بحث برقم الطلب أو اسم العميل أو الإيميل" value="${esc(F.q)}">
-      <select id="fst"><option value="">كل الحالات</option>${Object.entries(D.statuses).map(([k, v]) => `<option value="${k}" ${F.st === k ? "selected" : ""}>${v.ar}</option>`).join("")}</select>
-      <select id="fsvc"><option value="">كل الخدمات</option>${D.services.map(s => `<option value="${s.id}" ${F.svc === s.id ? "selected" : ""}>${esc(s.ar.t)}</option>`).join("")}<option value="other" ${F.svc === "other" ? "selected" : ""}>خدمة أخرى</option></select></div>
+  requests: { t: L("طلبات الاستشارة", "Consultation requests"), r() {
+    return `<div class="filters"><input id="fq" type="search" placeholder="${L("بحث برقم الطلب أو اسم العميل أو الإيميل", "Search by request number, client name or email")}" value="${esc(F.q)}">
+      <select id="fst"><option value="">${L("كل الحالات", "All statuses")}</option>${Object.keys(D.statuses).map(k => `<option value="${k}" ${F.st === k ? "selected" : ""}>${UI.stName(k)}</option>`).join("")}</select>
+      <select id="fsvc"><option value="">${L("كل الخدمات", "All services")}</option>${D.services.map(s => `<option value="${s.id}" ${F.svc === s.id ? "selected" : ""}>${esc(s[lang].t)}</option>`).join("")}<option value="other" ${F.svc === "other" ? "selected" : ""}>${L("خدمة أخرى", "Other service")}</option></select></div>
       <div class="card panel" id="rlist"></div>`;
   }, mount() {
     const draw = () => {
       const q = F.q.trim().toLowerCase().replace(/^bg-?/, "");
       const list = reqs.filter(r => (!F.st || r.status === F.st) && (!F.svc || r.service === F.svc) &&
         (!q || String(r.id).includes(q) || (cname(r) + " " + ((r.profiles || {}).email || "")).toLowerCase().includes(q)));
-      $("#rlist").innerHTML = `<p class="muted small" style="margin:0 0 8px">${list.length} طلب</p>` + reqTable(list);
+      $("#rlist").innerHTML = `<p class="muted small" style="margin:0 0 8px">${list.length} ${L("طلب", list.length === 1 ? "request" : "requests")}</p>` + reqTable(list);
     };
     $("#fq").oninput = e => { F.q = e.target.value; draw(); };
     $("#fst").onchange = e => { F.st = e.target.value; draw(); };
     $("#fsvc").onchange = e => { F.svc = e.target.value; draw(); };
     draw();
   }},
-  leads: { t: "رسائل الموقع", r() {
-    if (!leads.length) return `<div class="card panel"><div class="empty">${icon("inbox")}<p>لا توجد رسائل من فورم الموقع بعد.</p></div></div>`;
-    return `<p class="muted small">طلبات تواصل من زوار الموقع بدون حساب (فورم "تواصل معنا").</p><div class="card panel"><table class="tbl"><thead><tr><th>الاسم</th><th>التواصل</th><th>الخدمة</th><th>التفاصيل</th><th>التاريخ</th><th>الحالة</th></tr></thead><tbody>${leads.map(l =>
-      `<tr><td data-l="الاسم"><b>${esc(l.full_name)}</b></td><td data-l="التواصل"><a href="${waLink(l.phone)}" target="_blank" rel="noopener" dir="ltr">${esc(l.phone)}</a><div class="small"><a href="mailto:${esc(l.email)}" dir="ltr">${esc(l.email)}</a></div></td><td data-l="الخدمة">${esc(svcName(l.service))}</td><td data-l="التفاصيل"><div class="det-cell" title="${esc(l.details)}">${esc(l.details || "-")}</div></td><td data-l="التاريخ">${UI.ago(l.created_at)}</td>
-      <td data-l="الحالة"><select class="lead-st" data-lead="${esc(l.id)}">${Object.entries(LEAD_ST).map(([k, v]) => `<option value="${k}" ${l.status === k ? "selected" : ""}>${v}</option>`).join("")}</select></td></tr>`).join("")}</tbody></table></div>`;
+  leads: { t: L("رسائل الموقع", "Website messages"), r() {
+    if (!leads.length) return `<div class="card panel"><div class="empty">${icon("inbox")}<p>${L("لا توجد رسائل من فورم الموقع بعد.", "No messages from the website form yet.")}</p></div></div>`;
+    const h = [L("الاسم", "Name"), L("التواصل", "Contact"), L("الخدمة", "Service"), L("التفاصيل", "Details"), L("التاريخ", "Date"), L("الحالة", "Status")];
+    return `<p class="muted small">${L('طلبات تواصل من زوار الموقع بدون حساب (فورم "تواصل معنا").', 'Contact requests from visitors without an account ("Contact us" form).')}</p><div class="card panel"><table class="tbl"><thead><tr>${h.map(x => `<th>${x}</th>`).join("")}</tr></thead><tbody>${leads.map(l =>
+      `<tr><td data-l="${h[0]}"><b>${esc(l.full_name)}</b></td><td data-l="${h[1]}"><a href="${waLink(l.phone)}" target="_blank" rel="noopener" dir="ltr">${esc(l.phone)}</a><div class="small"><a href="mailto:${esc(l.email)}" dir="ltr">${esc(l.email)}</a></div></td><td data-l="${h[2]}">${esc(UI.svcName(l.service))}</td><td data-l="${h[3]}"><div class="det-cell" title="${esc(l.details)}">${esc(l.details || "-")}</div></td><td data-l="${h[4]}">${UI.ago(l.created_at)}</td>
+      <td data-l="${h[5]}"><select class="lead-st" data-lead="${esc(l.id)}">${Object.entries(LEAD_ST).map(([k, v]) => `<option value="${k}" ${l.status === k ? "selected" : ""}>${v}</option>`).join("")}</select></td></tr>`).join("")}</tbody></table></div>`;
   }, mount() {
     document.querySelectorAll("[data-lead]").forEach(s => s.onchange = async () => {
-      try { await BG.setLeadStatus(s.dataset.lead, s.value); (leads.find(l => String(l.id) === s.dataset.lead) || {}).status = s.value; counts(); UI.toast("تم التحديث"); } catch (x) { UI.toast(UI.errMsg(x), "err"); }
+      try { await BG.setLeadStatus(s.dataset.lead, s.value); (leads.find(l => String(l.id) === s.dataset.lead) || {}).status = s.value; counts(); UI.toast(L("تم التحديث", "Updated")); } catch (x) { UI.toast(UI.errMsg(x), "err"); }
     });
   }},
-  clients: { t: "العملاء", r() {
-    if (!clients.length) return `<div class="card panel"><div class="empty">${icon("people")}<p>لا يوجد عملاء مسجلون بعد.</p></div></div>`;
-    return `<div class="card panel"><table class="tbl"><thead><tr><th>العميل</th><th>الإيميل</th><th>الهاتف</th><th>تاريخ التسجيل</th><th>الطلبات</th></tr></thead><tbody>${clients.map(c =>
-      `<tr class="clk" data-client="${esc(c.email)}" tabindex="0"><td data-l="العميل"><b>${esc(c.full_name || "-")}</b>${c.company ? `<div class="muted small">${esc(c.company)}</div>` : ""}</td><td data-l="الإيميل" dir="ltr" style="text-align:start">${esc(c.email)}</td><td data-l="الهاتف" dir="ltr" style="text-align:start">${esc(c.phone || "-")}</td><td data-l="تاريخ التسجيل">${UI.fmtDate(c.created_at)}</td><td data-l="الطلبات"><b>${(c.requests && c.requests[0] && c.requests[0].count) || 0}</b></td></tr>`).join("")}</tbody></table></div>`;
+  clients: { t: L("العملاء", "Clients"), r() {
+    if (!clients.length) return `<div class="card panel"><div class="empty">${icon("people")}<p>${L("لا يوجد عملاء مسجلون بعد.", "No registered clients yet.")}</p></div></div>`;
+    const h = [L("العميل", "Client"), L("الإيميل", "Email"), L("الهاتف", "Phone"), L("تاريخ التسجيل", "Joined"), L("الطلبات", "Requests")];
+    return `<div class="card panel"><table class="tbl"><thead><tr>${h.map(x => `<th>${x}</th>`).join("")}</tr></thead><tbody>${clients.map(c =>
+      `<tr class="clk" data-client="${esc(c.email)}" tabindex="0"><td data-l="${h[0]}"><b>${esc(c.full_name || "-")}</b>${c.company ? `<div class="muted small">${esc(c.company)}</div>` : ""}</td><td data-l="${h[1]}" dir="ltr" style="text-align:start">${esc(c.email)}</td><td data-l="${h[2]}" dir="ltr" style="text-align:start">${esc(c.phone || "-")}</td><td data-l="${h[3]}">${UI.fmtDate(c.created_at)}</td><td data-l="${h[4]}"><b>${(c.requests && c.requests[0] && c.requests[0].count) || 0}</b></td></tr>`).join("")}</tbody></table></div>`;
   }}
 };
 
@@ -794,20 +835,20 @@ function render() {
 function openReq(id) {
   const r = reqs.find(x => x.id === id); if (!r) return;
   const p = r.profiles || {};
-  UI.modal(`<div class="req-head"><div><span style="font-weight:800;color:var(--g)" dir="ltr">${UI.ref(r.id)}</span><h3 style="margin:4px 0 0">${esc(svcName(r.service))}</h3><div class="muted small">${esc(D.subName(r.service, r.sub_service))}</div></div>${UI.badge(r.status)}</div>
+  UI.modal(`<div class="req-head"><div><span style="font-weight:800;color:var(--g)" dir="ltr">${UI.ref(r.id)}</span><h3 style="margin:4px 0 0">${esc(UI.svcName(r.service))}</h3><div class="muted small">${esc(UI.subName(r.service, r.sub_service))}</div></div>${UI.badge(r.status)}</div>
     <div class="client-box"><div class="av">${esc((p.full_name || "?").charAt(0))}</div><div><b>${esc(p.full_name || "-")}</b>${p.company ? ` <span class="muted small">· ${esc(p.company)}</span>` : ""}
       <div class="links">${p.phone ? `<a class="btn ghost sm" href="${waLink(p.phone)}" target="_blank" rel="noopener">${icon("chat")} <span dir="ltr">${esc(p.phone)}</span></a>` : ""}${p.email ? `<a class="btn ghost sm" href="mailto:${esc(p.email)}">${icon("mail")} <span dir="ltr">${esc(p.email)}</span></a>` : ""}</div></div></div>
-    <div class="kv"><div><span>تاريخ الطلب</span><b>${UI.fmtDate(r.created_at, true)}</b></div><div><span>التواصل المفضل</span><b>${esc(D.contactPrefs[r.contact_pref] || "-")}${r.preferred_time ? " · " + esc(r.preferred_time) : ""}</b></div>
-      <div style="grid-column:1/-1"><span>التفاصيل</span><b style="font-weight:500;white-space:pre-wrap">${esc(r.details)}</b></div></div>
-    <div class="st-row"><b>تغيير الحالة:</b><select id="stSel">${Object.entries(D.statuses).map(([k, v]) => `<option value="${k}" ${r.status === k ? "selected" : ""}>${v.ar}</option>`).join("")}</select><button class="btn pri sm" id="stSave" type="button">حفظ</button></div>
-    <h4 style="margin:0 0 10px">المحادثة مع العميل</h4><div class="thread" id="thread"><div class="empty"><span class="spin"></span></div></div>
-    <form class="compose" id="cmp"><textarea id="cmpT" placeholder="اكتب ردك للعميل… سيظهر في حسابه" required></textarea><button class="btn pri" type="submit" aria-label="إرسال">${icon("send")}</button></form>`, (m) => {
+    <div class="kv"><div><span>${L("تاريخ الطلب", "Requested on")}</span><b>${UI.fmtDate(r.created_at, true)}</b></div><div><span>${L("التواصل المفضل", "Preferred contact")}</span><b>${esc(UI.cpName(r.contact_pref))}${r.preferred_time ? " · " + esc(r.preferred_time) : ""}</b></div>
+      <div style="grid-column:1/-1"><span>${L("التفاصيل", "Details")}</span><b style="font-weight:500;white-space:pre-wrap">${esc(r.details)}</b></div></div>
+    <div class="st-row"><b>${L("تغيير الحالة:", "Change status:")}</b><select id="stSel">${Object.keys(D.statuses).map(k => `<option value="${k}" ${r.status === k ? "selected" : ""}>${UI.stName(k)}</option>`).join("")}</select><button class="btn pri sm" id="stSave" type="button">${L("حفظ", "Save")}</button></div>
+    <h4 style="margin:0 0 10px">${L("المحادثة مع العميل", "Conversation with the client")}</h4><div class="thread" id="thread"><div class="empty"><span class="spin"></span></div></div>
+    <form class="compose" id="cmp"><textarea id="cmpT" placeholder="${L("اكتب ردك للعميل… سيظهر في حسابه", "Write your reply… it will appear in the client's account")}" required></textarea><button class="btn pri" type="submit" aria-label="${L("إرسال", "Send")}">${icon("send")}</button></form>`, (m) => {
     const paint = list => {
-      const th = m.querySelector("#thread");
+      const th = m.querySelector("#thread"); if (!th) return;
       th.innerHTML = list.length ? list.map(x => x.kind === "status"
-        ? `<div class="msg sys">${x.is_admin ? "غيّرت الإدارة" : "غيّر العميل"} الحالة إلى «${esc((D.statuses[x.body] || {}).ar || x.body)}» · ${UI.ago(x.created_at)}</div>`
+        ? `<div class="msg sys">${x.is_admin ? L("غيّرت الإدارة الحالة إلى", "Admin changed status to") : L("غيّر العميل الحالة إلى", "Client changed status to")} «${esc(UI.stName(x.body))}» · ${UI.ago(x.created_at)}</div>`
         : `<div class="msg ${x.is_admin ? "me" : "them"}">${esc(x.body)}<time>${UI.ago(x.created_at)}</time></div>`).join("")
-        : `<p class="muted small" style="text-align:center">لا توجد رسائل بعد.</p>`;
+        : `<p class="muted small" style="text-align:center">${L("لا توجد رسائل بعد.", "No messages yet.")}</p>`;
       th.scrollTop = th.scrollHeight;
     };
     const refresh = () => BG.messages(r.id).then(paint).catch(x => UI.toast(UI.errMsg(x), "err"));
@@ -815,7 +856,7 @@ function openReq(id) {
     m.querySelector("#stSave").onclick = async e => {
       const s = m.querySelector("#stSel").value; if (s === r.status) return;
       UI.busy(e.currentTarget, true);
-      try { await BG.setStatus(r.id, s); r.status = s; m.querySelector(".req-head .badge").outerHTML = UI.badge(s); refresh(); counts(); render(); UI.toast("تم تحديث الحالة"); }
+      try { await BG.setStatus(r.id, s); r.status = s; m.querySelector(".req-head .badge").outerHTML = UI.badge(s); refresh(); counts(); render(); UI.toast(L("تم تحديث الحالة", "Status updated")); }
       catch (x) { UI.toast(UI.errMsg(x), "err"); } finally { UI.busy(m.querySelector("#stSave"), false); }
     };
     m.querySelector("#cmp").addEventListener("submit", async e => {

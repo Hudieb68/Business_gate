@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>دخول العملاء | بيزنس جيت</title>
-<meta name="claude:search" content="Business Gate client sign-in page with login, registration and password reset forms beside a dark green brand panel.">
+<title data-en="Client login | Business Gate">دخول العملاء | بيزنس جيت</title>
+<meta name="claude:search" content="Business Gate client sign-in page with login, registration and password reset forms beside a dark green brand panel, in Arabic or English.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0d462b">
 <link rel="icon" href="logo.png">
@@ -93,6 +93,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g);box-s
 .logo-crop img{position:absolute;left:-78.9%;top:-14.5%;height:143%;width:auto;max-width:none}
 .top .logo-crop{height:48px}
 .logo-fb{display:inline-grid;place-items:center;background:var(--g);color:var(--gold2);border-radius:10px 10px 4px 4px;font:900 17px/1 inherit;font-family:inherit;width:40px;height:44px}
+.lang-btn{font:700 14px/1 inherit;font-family:inherit;width:auto;min-width:40px;padding:0 10px}
 .brand small{display:block;font-weight:500;font-size:12px;color:var(--muted);letter-spacing:.02em}
 
 /* شريط الوضع التجريبي */
@@ -216,91 +217,90 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g);box-s
 .demo{margin-top:22px;padding:14px;border:1px dashed var(--line);border-radius:12px;font-size:14px}
 .demo b{display:block;margin-bottom:8px}
 .demo .row{display:flex;gap:8px;flex-wrap:wrap}
-.pw{position:relative}.pw input{padding-inline-end:48px}
-.pw button{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--muted);cursor:pointer;font:inherit;font-size:13px;font-weight:700;padding:6px}
+/* زر الإظهار دائماً على اليمين، والنص يبدأ من اليسار، فلا يتداخلان بالعربي أو الإنجليزي */
+.pw{position:relative}
+.pw input{padding-right:72px;padding-left:14px}
+.pw button{position:absolute;right:6px;left:auto;top:50%;transform:translateY(-50%);background:var(--bg2);border:0;border-radius:7px;color:var(--ink2);cursor:pointer;font:inherit;font-size:13px;font-weight:700;padding:6px 10px;min-width:56px}
 @media(max-width:860px){.auth{grid-template-columns:minmax(0,1fr)}.a-side{display:none}.a-main{padding-top:80px}}
 </style>
 </head>
 <body>
 <div class="auth">
   <aside class="a-side">
-    <a class="brand" href="index.html"><img class="logo-img" src="logo.png" alt="بيزنس جيت"><span>بيزنس جيت<small>Business Gate</small></span></a>
-    <h1>حسابك على بيزنس جيت</h1>
-    <p>مكان واحد لطلب الاستشارات ومتابعتها ومراسلة الفريق.</p>
+    <a class="brand" href="index.html"><img class="logo-img" src="logo.png" alt=""><span><span data-en="Business Gate">بيزنس جيت</span><small>Business Gate</small></span></a>
+    <h1 data-en="Your Business Gate account">حسابك على بيزنس جيت</h1>
+    <p data-en="One place to request consultations, track them and message our team.">مكان واحد لطلب الاستشارات ومتابعتها ومراسلة الفريق.</p>
     <ul>
-      <li data-icon="plus">اطلب استشارة لأي خدمة</li>
-      <li data-icon="clock">تابع حالة كل طلب</li>
-      <li data-icon="chat">راسل الفريق على الطلب نفسه</li>
+      <li data-icon="plus"><span data-en="Request a consultation for any service">اطلب استشارة لأي خدمة</span></li>
+      <li data-icon="clock"><span data-en="Track the status of every request">تابع حالة كل طلب</span></li>
+      <li data-icon="chat"><span data-en="Message the team on the request itself">راسل الفريق على الطلب نفسه</span></li>
     </ul>
   </aside>
   <main class="a-main">
     <div class="a-tools">
-      <a class="btn ghost sm" href="index.html">الموقع</a>
-      <button class="icon-btn" id="themeBtn" type="button" aria-label="الوضع الليلي"></button>
+      <a class="btn ghost sm" href="index.html" data-en="Website">الموقع</a>
+      <button class="icon-btn lang-btn" id="langBtn" type="button">EN</button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="الوضع الليلي" data-en-aria="Dark mode"></button>
     </div>
     <div class="a-box">
-      <!-- دخول / تسجيل -->
       <div id="vAuth">
-        <h2 id="aTitle">أهلاً بك</h2>
-        <p class="muted" id="aSub">سجّل دخولك لمتابعة طلباتك.</p>
+        <h2 id="aTitle"></h2>
+        <p class="muted" id="aSub"></p>
         <div class="tabs" role="tablist">
-          <button type="button" class="on" data-t="login" role="tab">تسجيل الدخول</button>
-          <button type="button" data-t="register" role="tab">حساب جديد</button>
+          <button type="button" class="on" data-t="login" role="tab" data-en="Sign in">تسجيل الدخول</button>
+          <button type="button" data-t="register" role="tab" data-en="New account">حساب جديد</button>
         </div>
 
         <form id="fLogin" novalidate>
-          <div class="field"><label for="liEmail">البريد الإلكتروني</label><input id="liEmail" type="email" dir="ltr" autocomplete="email" required></div>
-          <div class="field"><label for="liPw">كلمة المرور</label><div class="pw"><input id="liPw" type="password" dir="ltr" autocomplete="current-password" required><button type="button" class="eye">إظهار</button></div></div>
-          <div style="margin:-4px 0 12px"><button type="button" class="link" id="toForgot">نسيت كلمة المرور؟</button></div>
+          <div class="field"><label for="liEmail" data-en="Email">البريد الإلكتروني</label><input id="liEmail" type="email" dir="ltr" autocomplete="email" required></div>
+          <div class="field"><label for="liPw" data-en="Password">كلمة المرور</label><div class="pw"><input id="liPw" type="password" dir="ltr" autocomplete="current-password" required><button type="button" class="eye"></button></div></div>
+          <div style="margin:-4px 0 12px"><button type="button" class="link" id="toForgot" data-en="Forgot your password?">نسيت كلمة المرور؟</button></div>
           <div class="form-err" id="liErr"></div>
-          <button class="btn pri block" type="submit">دخول</button>
+          <button class="btn pri block" type="submit" data-en="Sign in">دخول</button>
         </form>
 
         <form id="fReg" class="hide" novalidate>
-          <div class="field"><label for="rName">الاسم الكامل</label><input id="rName" autocomplete="name" required></div>
+          <div class="field"><label for="rName" data-en="Full name">الاسم الكامل</label><input id="rName" autocomplete="name" required></div>
           <div class="grid2">
-            <div class="field"><label for="rPhone">رقم الهاتف</label><input id="rPhone" type="tel" dir="ltr" placeholder="+974" autocomplete="tel" required></div>
-            <div class="field"><label for="rCo">اسم الشركة <span class="muted">(اختياري)</span></label><input id="rCo" autocomplete="organization"></div>
+            <div class="field"><label for="rPhone" data-en="Phone number">رقم الهاتف</label><input id="rPhone" type="tel" dir="ltr" placeholder="+974" autocomplete="tel" required></div>
+            <div class="field"><label for="rCo"><span data-en="Company name">اسم الشركة</span> <span class="muted" data-en="(optional)">(اختياري)</span></label><input id="rCo" autocomplete="organization"></div>
           </div>
-          <div class="field"><label for="rEmail">البريد الإلكتروني</label><input id="rEmail" type="email" dir="ltr" autocomplete="email" required></div>
-          <div class="field"><label for="rPw">كلمة المرور</label><div class="pw"><input id="rPw" type="password" dir="ltr" autocomplete="new-password" required minlength="8"><button type="button" class="eye">إظهار</button></div><span class="hint">8 أحرف على الأقل</span></div>
+          <div class="field"><label for="rEmail" data-en="Email">البريد الإلكتروني</label><input id="rEmail" type="email" dir="ltr" autocomplete="email" required></div>
+          <div class="field"><label for="rPw" data-en="Password">كلمة المرور</label><div class="pw"><input id="rPw" type="password" dir="ltr" autocomplete="new-password" required minlength="8"><button type="button" class="eye"></button></div><span class="hint" data-en="At least 8 characters">8 أحرف على الأقل</span></div>
           <div class="form-err" id="rErr"></div>
-          <button class="btn pri block" type="submit">إنشاء الحساب</button>
+          <button class="btn pri block" type="submit" data-en="Create account">إنشاء الحساب</button>
         </form>
 
         <div class="demo hide" id="demoBox">
-          <b>جرّب بسرعة (وضع تجريبي)</b>
+          <b data-en="Quick try (demo mode)">جرّب بسرعة (وضع تجريبي)</b>
           <div class="row">
-            <button class="btn ghost sm" type="button" id="dClient">دخول كعميل</button>
-            <button class="btn ghost sm" type="button" id="dAdmin">دخول كأدمن</button>
+            <button class="btn ghost sm" type="button" id="dClient" data-en="Sign in as client">دخول كعميل</button>
+            <button class="btn ghost sm" type="button" id="dAdmin" data-en="Sign in as admin">دخول كأدمن</button>
           </div>
         </div>
       </div>
 
-      <!-- نسيت كلمة المرور -->
       <form id="fForgot" class="hide" novalidate>
-        <h2>استعادة كلمة المرور</h2>
-        <p class="muted">اكتب إيميلك وسنرسل لك رابطاً لتعيين كلمة مرور جديدة.</p>
-        <div class="field" style="margin-top:18px"><label for="fgEmail">البريد الإلكتروني</label><input id="fgEmail" type="email" dir="ltr" required></div>
+        <h2 data-en="Reset your password">استعادة كلمة المرور</h2>
+        <p class="muted" data-en="Enter your email and we'll send you a link to set a new password.">اكتب إيميلك وسنرسل لك رابطاً لتعيين كلمة مرور جديدة.</p>
+        <div class="field" style="margin-top:18px"><label for="fgEmail" data-en="Email">البريد الإلكتروني</label><input id="fgEmail" type="email" dir="ltr" required></div>
         <div class="form-err" id="fgErr"></div>
-        <button class="btn pri block" type="submit">إرسال الرابط</button>
-        <p style="margin-top:16px"><button type="button" class="link back">رجوع لتسجيل الدخول</button></p>
+        <button class="btn pri block" type="submit" data-en="Send link">إرسال الرابط</button>
+        <p style="margin-top:16px"><button type="button" class="link back" data-en="Back to sign in">رجوع لتسجيل الدخول</button></p>
       </form>
 
-      <!-- كلمة مرور جديدة (بعد الضغط على الرابط) -->
       <form id="fReset" class="hide" novalidate>
-        <h2>كلمة مرور جديدة</h2>
-        <div class="field" style="margin-top:18px"><label for="npw">كلمة المرور الجديدة</label><input id="npw" type="password" dir="ltr" minlength="8" required autocomplete="new-password"></div>
+        <h2 data-en="New password">كلمة مرور جديدة</h2>
+        <div class="field" style="margin-top:18px"><label for="npw" data-en="New password">كلمة المرور الجديدة</label><div class="pw"><input id="npw" type="password" dir="ltr" minlength="8" required autocomplete="new-password"><button type="button" class="eye"></button></div></div>
         <div class="form-err" id="npErr"></div>
-        <button class="btn pri block" type="submit">حفظ والدخول</button>
+        <button class="btn pri block" type="submit" data-en="Save and sign in">حفظ والدخول</button>
       </form>
 
-      <!-- رسالة تأكيد الإيميل -->
       <div id="vSent" class="hide" style="text-align:center">
         <div style="color:var(--g)" data-icon="mail"></div>
-        <h2 id="sentT">افتح بريدك</h2>
+        <h2 id="sentT" data-en="Check your inbox">افتح بريدك</h2>
         <p class="muted" id="sentP"></p>
-        <button type="button" class="btn ghost back">رجوع لتسجيل الدخول</button>
+        <button type="button" class="btn ghost back" data-en="Back to sign in">رجوع لتسجيل الدخول</button>
       </div>
     </div>
   </main>
@@ -459,7 +459,7 @@ window.BG_DATA = {
     cancelled:   { ar: "ملغي",          en: "Cancelled" }
   },
 
-  contactPrefs: { whatsapp: "واتساب", call: "اتصال هاتفي", email: "بريد إلكتروني", meeting: "اجتماع في المكتب" }
+  contactPrefs: { whatsapp: ["واتساب", "WhatsApp"], call: ["اتصال هاتفي", "Phone call"], email: ["بريد إلكتروني", "Email"], meeting: ["اجتماع في المكتب", "Office meeting"] }
 };
 
 window.BG_DATA.service = id => window.BG_DATA.services.find(s => s.id === id);
@@ -647,8 +647,23 @@ window.BG_DATA.subName = (sid, sub, lang = "ar") => {
   window.BG.isAdminEmail = isAdminEmail;
 })();
 
-/* أدوات مشتركة: أيقونات، تنسيق، إشعارات، الوضع الليلي */
+/* أدوات مشتركة: اللغة، أيقونات، تنسيق، إشعارات، الوضع الليلي */
 (function () {
+  /* ---------- اللغة: تُحفظ مرة وتنطبق على كل الصفحات ---------- */
+  let lang = "ar";
+  try { lang = localStorage.getItem("bg_lang") === "en" ? "en" : "ar"; } catch (e) {}
+  const L = (a, e) => (lang === "en" ? e : a);
+  const root = document.documentElement;
+  root.lang = lang; root.dir = lang === "en" ? "ltr" : "rtl";
+  function translateStatic() {
+    if (lang !== "en") return;
+    document.querySelectorAll("[data-en]").forEach(el => { el.textContent = el.dataset.en; });
+    document.querySelectorAll("[data-en-ph]").forEach(el => { el.placeholder = el.dataset.enPh; });
+    document.querySelectorAll("[data-en-aria]").forEach(el => { el.setAttribute("aria-label", el.dataset.enAria); });
+    const t = document.querySelector("title[data-en]"); if (t) document.title = t.dataset.en;
+  }
+  function setLang(l) { try { localStorage.setItem("bg_lang", l); } catch (e) {} location.reload(); }
+
   const P = {
     building: '<path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-5h6v5M9 11h.01M15 11h.01"/>',
     chart: '<path d="M4 4v16h16M8 14l3-3 3 3 5-6"/><path d="M15 8h4v4"/>',
@@ -676,37 +691,45 @@ window.BG_DATA.subName = (sid, sub, lang = "ar") => {
     send: '<path d="M20 4 3 11l7 2.5L12.5 21z"/><path d="m10 13.5 4-4"/>',
     shield: '<path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6z"/><path d="m9 12 2 2 4-4"/>',
     inbox: '<path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5 5h14l2 8v6H3v-6z"/>',
-    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
-    lang: '<path d="M4 5h9M8.5 3v2M6 5c.5 4 3.5 7 7 8M11 5c-.5 4-3.5 7-7 8M13 21l4-9 4 9M14.5 18h5"/>'
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'
   };
   const icon = (n, cls = "") => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n] || ""}</svg>`;
 
   const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const fmtDate = (iso, withTime) => {
     if (!iso) return "";
-    const d = new Date(iso);
     const o = { day: "numeric", month: "short", year: "numeric" };
     if (withTime) Object.assign(o, { hour: "numeric", minute: "2-digit" });
-    return d.toLocaleString("ar-QA-u-nu-latn", o);
+    return new Date(iso).toLocaleString(lang === "en" ? "en-GB" : "ar-QA-u-nu-latn", o);
   };
   const ago = iso => {
     const s = (Date.now() - new Date(iso)) / 1000;
-    if (s < 60) return "الآن";
-    if (s < 3600) return "قبل " + Math.floor(s / 60) + " دقيقة";
-    if (s < 86400) return "قبل " + Math.floor(s / 3600) + " ساعة";
-    if (s < 86400 * 7) return "قبل " + Math.floor(s / 86400) + " يوم";
+    if (s < 60) return L("الآن", "just now");
+    if (s < 3600) { const n = Math.floor(s / 60); return L("قبل " + n + " دقيقة", n + " min ago"); }
+    if (s < 86400) { const n = Math.floor(s / 3600); return L("قبل " + n + " ساعة", n + (n > 1 ? " hours" : " hour") + " ago"); }
+    if (s < 86400 * 7) { const n = Math.floor(s / 86400); return L("قبل " + n + " يوم", n + (n > 1 ? " days" : " day") + " ago"); }
     return fmtDate(iso);
   };
-  const badge = st => `<span class="badge st-${esc(st)}">${esc((BG_DATA.statuses[st] || {}).ar || st)}</span>`;
+  const stName = st => ((BG_DATA.statuses[st] || {})[lang] || st);
+  const badge = st => `<span class="badge st-${esc(st)}">${esc(stName(st))}</span>`;
   const ref = id => "BG-" + id;
+  const svcName = id => { const s = BG_DATA.service(id); return s ? s[lang].t : (id === "other" ? L("خدمة أخرى", "Other service") : (id || "-")); };
+  const subName = (sid, sub) => BG_DATA.subName(sid, sub, lang);
+  const cpName = k => { const v = BG_DATA.contactPrefs[k]; return v ? (lang === "en" ? v[1] : v[0]) : "-"; };
 
   const ERR = {
-    "Invalid login credentials": "الإيميل أو كلمة المرور غير صحيحة.",
-    "User already registered": "هذا الإيميل مسجل مسبقاً. جرّب تسجيل الدخول.",
-    "Email not confirmed": "لم يتم تأكيد الإيميل بعد. افتح رسالة التأكيد في بريدك.",
-    "Password should be at least 6 characters": "كلمة المرور لازم تكون 6 أحرف على الأقل."
+    "Invalid login credentials": ["الإيميل أو كلمة المرور غير صحيحة.", "Incorrect email or password."],
+    "User already registered": ["هذا الإيميل مسجل مسبقاً. جرّب تسجيل الدخول.", "This email is already registered. Try signing in."],
+    "Email not confirmed": ["لم يتم تأكيد الإيميل بعد. افتح رسالة التأكيد في بريدك.", "Your email isn't confirmed yet. Open the confirmation email we sent you."],
+    "Password should be at least 6 characters": ["كلمة المرور لازم تكون 6 أحرف على الأقل.", "Password must be at least 6 characters."]
   };
-  const errMsg = e => { const m = (e && e.message) || String(e); return ERR[m] || (/rate limit/i.test(m) ? "محاولات كثيرة، انتظر قليلاً ثم أعد المحاولة." : m); };
+  const errMsg = e => {
+    const m = (e && e.message) || String(e);
+    if (ERR[m]) return L(ERR[m][0], ERR[m][1]);
+    if (/rate limit/i.test(m)) return L("محاولات كثيرة، انتظر قليلاً ثم أعد المحاولة.", "Too many attempts. Please wait a moment and try again.");
+    if (/permission denied/i.test(m)) return L("تعذّر الحفظ بسبب صلاحيات قاعدة البيانات. تواصل مع إدارة الموقع.", "Couldn't save because of a database permission issue. Please contact the site team.");
+    return m;
+  };
 
   function toast(msg, type = "ok") {
     let box = document.getElementById("toasts");
@@ -716,12 +739,11 @@ window.BG_DATA.subName = (sid, sub, lang = "ar") => {
   }
 
   // الوضع الليلي
-  const root = document.documentElement;
   const getTheme = () => root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   try { const t = localStorage.getItem("bg_theme"); if (t) root.dataset.theme = t; } catch (e) {}
   function bindTheme(btn) {
     if (!btn) return;
-    const paint = () => { btn.innerHTML = icon(getTheme() === "dark" ? "sun" : "moon"); btn.title = getTheme() === "dark" ? "الوضع الفاتح" : "الوضع الليلي"; };
+    const paint = () => { btn.innerHTML = icon(getTheme() === "dark" ? "sun" : "moon"); btn.title = getTheme() === "dark" ? L("الوضع الفاتح", "Light mode") : L("الوضع الليلي", "Dark mode"); };
     paint();
     btn.addEventListener("click", () => {
       root.dataset.theme = getTheme() === "dark" ? "light" : "dark";
@@ -729,8 +751,13 @@ window.BG_DATA.subName = (sid, sub, lang = "ar") => {
       paint();
     });
   }
+  function bindLang(btn) {
+    if (!btn) return;
+    btn.textContent = lang === "en" ? "ع" : "EN";
+    btn.title = lang === "en" ? "العربية" : "English";
+    btn.addEventListener("click", () => setLang(lang === "en" ? "ar" : "en"));
+  }
 
-  // الشعار: logo.png من مستودعك، وإذا ما انوجد يظهر شعار نصي بنفس الألوان
   // logo.png فيه فراغ شفاف كبير، فنقصّه بإطار حتى يظهر الشعار نفسه بحجم واضح
   function fixLogos() {
     document.querySelectorAll("img.logo-img").forEach(img => {
@@ -744,7 +771,8 @@ window.BG_DATA.subName = (sid, sub, lang = "ar") => {
   function demoBanner() {
     if (BG.mode !== "demo") return;
     const b = document.createElement("div"); b.className = "demo-bar";
-    b.innerHTML = `وضع تجريبي: البيانات محفوظة في متصفحك فقط. اربط Supabase من <b>BG_CONFIG</b> أعلى الملف لتشغيل الحسابات الحقيقية. <button type="button">مسح بيانات التجربة</button>`;
+    b.innerHTML = L("وضع تجريبي: البيانات محفوظة في متصفحك فقط. اربط Supabase من <b>BG_CONFIG</b> لتشغيل الحسابات الحقيقية.",
+      "Demo mode: data is saved in your browser only. Connect Supabase in <b>BG_CONFIG</b> to enable real accounts.") + ` <button type="button">${L("مسح بيانات التجربة", "Reset demo data")}</button>`;
     b.querySelector("button").onclick = () => { BG.reset(); location.reload(); };
     document.body.prepend(b);
   }
@@ -752,7 +780,7 @@ window.BG_DATA.subName = (sid, sub, lang = "ar") => {
   // نافذة منبثقة بسيطة
   function modal(html, onMount) {
     const w = document.createElement("div"); w.className = "modal-wrap";
-    w.innerHTML = `<div class="modal" role="dialog" aria-modal="true"><button class="icon-btn modal-x" aria-label="إغلاق">${icon("x")}</button>${html}</div>`;
+    w.innerHTML = `<div class="modal" role="dialog" aria-modal="true"><button class="icon-btn modal-x" aria-label="${L("إغلاق", "Close")}">${icon("x")}</button>${html}</div>`;
     const close = () => { w.remove(); document.removeEventListener("keydown", k); };
     const k = e => { if (e.key === "Escape") close(); };
     w.addEventListener("click", e => { if (e.target === w) close(); });
@@ -763,9 +791,9 @@ window.BG_DATA.subName = (sid, sub, lang = "ar") => {
     return close;
   }
 
-  function confirmBox(text, yes = "تأكيد") {
+  function confirmBox(text, yes) {
     return new Promise(res => {
-      modal(`<h3>${esc(text)}</h3><div class="row-end"><button class="btn ghost" data-n>تراجع</button><button class="btn danger" data-y>${esc(yes)}</button></div>`, (m, close) => {
+      modal(`<h3>${esc(text)}</h3><div class="row-end"><button class="btn ghost" data-n>${L("تراجع", "Go back")}</button><button class="btn danger" data-y>${esc(yes || L("تأكيد", "Confirm"))}</button></div>`, (m, close) => {
         m.querySelector("[data-n]").onclick = () => { close(); res(false); };
         m.querySelector("[data-y]").onclick = () => { close(); res(true); };
       });
@@ -778,49 +806,54 @@ window.BG_DATA.subName = (sid, sub, lang = "ar") => {
     else { btn.disabled = false; if (btn.dataset.t) btn.innerHTML = btn.dataset.t; }
   }
 
-  window.UI = { icon, esc, fmtDate, ago, badge, ref, errMsg, toast, bindTheme, fixLogos, demoBanner, modal, confirmBox, busy };
+  // زر إظهار/إخفاء كلمة المرور
+  function bindEyes() {
+    document.querySelectorAll(".eye").forEach(b => {
+      b.textContent = L("إظهار", "Show");
+      b.onclick = () => { const i = b.previousElementSibling; const h = i.type === "password"; i.type = h ? "text" : "password"; b.textContent = h ? L("إخفاء", "Hide") : L("إظهار", "Show"); };
+    });
+  }
+
+  translateStatic();
+  window.UI = { lang, L, icon, esc, fmtDate, ago, badge, stName, ref, svcName, subName, cpName, errMsg, toast, bindTheme, fixLogos, demoBanner, modal, confirmBox, busy };
   document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("[data-icon]").forEach(el => el.insertAdjacentHTML("afterbegin", icon(el.dataset.icon)));
-    fixLogos(); demoBanner(); bindTheme(document.getElementById("themeBtn"));
+    fixLogos(); demoBanner(); bindTheme(document.getElementById("themeBtn")); bindEyes();
+    if (!document.getElementById("langBtn")?.dataset.own) bindLang(document.getElementById("langBtn"));
   });
 })();
 
 </script>
 <script>
 {
-const $ = s => document.querySelector(s);
+const $ = s => document.querySelector(s), L = UI.L;
 const qs = new URLSearchParams(location.search);
 if (qs.get("service")) try { sessionStorage.setItem("bg_next_service", qs.get("service")); } catch (e) {}
 const wantsNew = qs.get("next") === "new";
 const views = ["#vAuth", "#fForgot", "#fReset", "#vSent"];
 const show = v => views.forEach(x => $(x).classList.toggle("hide", x !== v));
-
-function go(me) {
-  if (me.admin) return location.replace("admin.html");
-  location.replace("account.html" + (wantsNew ? "#new" : ""));
-}
+const go = me => me.admin ? location.replace("admin.html") : location.replace("account.html" + (wantsNew ? "#new" : ""));
 
 function tab(t) {
   document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
   $("#fLogin").classList.toggle("hide", t !== "login");
   $("#fReg").classList.toggle("hide", t !== "register");
-  $("#aTitle").textContent = t === "login" ? "أهلاً بك" : "إنشاء حساب جديد";
-  $("#aSub").textContent = t === "login" ? "سجّل دخولك لمتابعة طلباتك." : "دقيقة واحدة وتقدر تطلب استشارتك وتتابعها.";
+  $("#aTitle").textContent = t === "login" ? L("أهلاً بك", "Welcome back") : L("إنشاء حساب جديد", "Create a new account");
+  $("#aSub").textContent = wantsNew
+    ? L("أنشئ حسابك لطلب الاستشارة ومتابعتها، أو سجّل دخولك إذا عندك حساب.", "Create an account to request and track your consultation, or sign in if you already have one.")
+    : t === "login" ? L("سجّل دخولك لمتابعة طلباتك.", "Sign in to follow your requests.") : L("دقيقة واحدة وتقدر تطلب استشارتك وتتابعها.", "It takes a minute, then you can request and track consultations.");
 }
 document.querySelector(".tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) tab(b.dataset.t); });
-if (location.hash === "#register" || wantsNew) tab(wantsNew ? "register" : "register");
-if (wantsNew) $("#aSub").textContent = "أنشئ حسابك لطلب الاستشارة ومتابعتها، أو سجّل دخولك إذا عندك حساب.";
+tab(location.hash === "#register" || wantsNew ? "register" : "login");
 
-document.querySelectorAll(".eye").forEach(b => b.onclick = () => { const i = b.previousElementSibling; const h = i.type === "password"; i.type = h ? "text" : "password"; b.textContent = h ? "إخفاء" : "إظهار"; });
 $("#toForgot").onclick = () => { $("#fgEmail").value = $("#liEmail").value; show("#fForgot"); };
 document.querySelectorAll(".back").forEach(b => b.onclick = () => { show("#vAuth"); tab("login"); });
-
 const validEmail = v => /^\S+@\S+\.\S+$/.test(v);
 
 $("#fLogin").addEventListener("submit", async e => {
   e.preventDefault();
   const email = $("#liEmail").value.trim(), pw = $("#liPw").value, err = $("#liErr");
-  if (!validEmail(email) || !pw) { err.textContent = "اكتب الإيميل وكلمة المرور."; return; }
+  if (!validEmail(email) || !pw) { err.textContent = L("اكتب الإيميل وكلمة المرور.", "Enter your email and password."); return; }
   err.textContent = ""; const btn = e.submitter; UI.busy(btn, true);
   try { go(await BG.signIn(email, pw)); } catch (x) { err.textContent = UI.errMsg(x); UI.busy(btn, false); }
 });
@@ -829,16 +862,16 @@ $("#fReg").addEventListener("submit", async e => {
   e.preventDefault();
   const d = { full_name: $("#rName").value.trim(), phone: $("#rPhone").value.trim(), company: $("#rCo").value.trim(), email: $("#rEmail").value.trim(), password: $("#rPw").value };
   const err = $("#rErr");
-  if (!d.full_name) return err.textContent = "اكتب اسمك الكامل.";
-  if (!/^[0-9+\s]{7,16}$/.test(d.phone)) return err.textContent = "اكتب رقم هاتف صحيح.";
-  if (!validEmail(d.email)) return err.textContent = "اكتب بريداً إلكترونياً صحيحاً.";
-  if (BG.isAdminEmail(d.email)) return err.textContent = "هذا الإيميل خاص بالإدارة. استخدم تسجيل الدخول.";
-  if (d.password.length < 8) return err.textContent = "كلمة المرور لازم تكون 8 أحرف على الأقل.";
+  if (!d.full_name) return err.textContent = L("اكتب اسمك الكامل.", "Enter your full name.");
+  if (!/^[0-9+\s]{7,16}$/.test(d.phone)) return err.textContent = L("اكتب رقم هاتف صحيح.", "Enter a valid phone number.");
+  if (!validEmail(d.email)) return err.textContent = L("اكتب بريداً إلكترونياً صحيحاً.", "Enter a valid email address.");
+  if (BG.isAdminEmail(d.email)) return err.textContent = L("هذا الإيميل خاص بالإدارة. استخدم تسجيل الدخول.", "This email belongs to the admin. Please sign in instead.");
+  if (d.password.length < 8) return err.textContent = L("كلمة المرور لازم تكون 8 أحرف على الأقل.", "Password must be at least 8 characters.");
   err.textContent = ""; const btn = e.submitter; UI.busy(btn, true);
   try {
     const r = await BG.signUp(d);
     if (r.needsConfirm) {
-      $("#sentP").textContent = "أرسلنا رابط تأكيد إلى " + d.email + ". اضغط عليه لتفعيل حسابك، ثم سجّل دخولك.";
+      $("#sentP").textContent = L("أرسلنا رابط تأكيد إلى " + d.email + ". اضغط عليه لتفعيل حسابك، ثم سجّل دخولك.", "We sent a confirmation link to " + d.email + ". Click it to activate your account, then sign in.");
       show("#vSent");
     } else go(await BG.session());
   } catch (x) { err.textContent = UI.errMsg(x); UI.busy(btn, false); }
@@ -847,11 +880,12 @@ $("#fReg").addEventListener("submit", async e => {
 $("#fForgot").addEventListener("submit", async e => {
   e.preventDefault();
   const email = $("#fgEmail").value.trim(), err = $("#fgErr");
-  if (!validEmail(email)) return err.textContent = "اكتب بريداً إلكترونياً صحيحاً.";
+  if (!validEmail(email)) return err.textContent = L("اكتب بريداً إلكترونياً صحيحاً.", "Enter a valid email address.");
   const btn = e.submitter; UI.busy(btn, true);
   try {
     await BG.resetPassword(email);
-    $("#sentT").textContent = "تحقق من بريدك"; $("#sentP").textContent = "إذا كان الإيميل مسجلاً لدينا، ستصلك رسالة فيها رابط لتعيين كلمة مرور جديدة.";
+    $("#sentT").textContent = L("تحقق من بريدك", "Check your inbox");
+    $("#sentP").textContent = L("إذا كان الإيميل مسجلاً لدينا، ستصلك رسالة فيها رابط لتعيين كلمة مرور جديدة.", "If this email is registered, you'll receive a link to set a new password.");
     show("#vSent");
   } catch (x) { err.textContent = UI.errMsg(x); } finally { UI.busy(btn, false); }
 });
@@ -859,9 +893,9 @@ $("#fForgot").addEventListener("submit", async e => {
 $("#fReset").addEventListener("submit", async e => {
   e.preventDefault();
   const pw = $("#npw").value, err = $("#npErr");
-  if (pw.length < 8) return err.textContent = "8 أحرف على الأقل.";
+  if (pw.length < 8) return err.textContent = L("8 أحرف على الأقل.", "At least 8 characters.");
   const btn = e.submitter; UI.busy(btn, true);
-  try { await BG.setNewPassword(pw); UI.toast("تم تغيير كلمة المرور"); go(await BG.session()); }
+  try { await BG.setNewPassword(pw); UI.toast(L("تم تغيير كلمة المرور", "Password changed")); go(await BG.session()); }
   catch (x) { err.textContent = UI.errMsg(x); UI.busy(btn, false); }
 });
 BG.onRecovery(() => show("#fReset"));
@@ -871,8 +905,6 @@ if (BG.mode === "demo") {
   $("#dClient").onclick = async () => go(await BG.signIn("khalid@example.com", "demo1234"));
   $("#dAdmin").onclick = async () => go(await BG.signIn(BG_CONFIG.ADMIN_EMAIL, "admin"));
 }
-
-// إذا مسجل دخول مسبقاً (وليس قادماً من رابط استعادة كلمة المرور)
 if (!/type=recovery/.test(location.hash)) BG.session().then(me => { if (me) go(me); }).catch(() => {});
 }
 </script>
